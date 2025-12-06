@@ -1,0 +1,1956 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jharkhand — Hero Frontend Template</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#ff6b6b;--muted:#6b7280;--bg:#ffffff;--maxw:1180px}
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',system-ui,Segoe UI,Roboto,Helvetica,Arial;margin:0;background:var(--bg);color:#111}
+    .page{max-width:1400px;margin:40px auto;padding:0 28px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;position:relative}
+    .logo img{height:44px}
+    nav ul{display:flex;gap:28px;list-style:none;padding:0;margin:0}
+    nav a{color:#2f3a56;text-decoration:none;font-weight:600}
+    .hero-card{margin-top:18px;background:#ddd;border-radius:36px;overflow:hidden;box-shadow:0 18px 40px rgba(18,25,40,0.08);max-width:var(--maxw);margin-left:auto;margin-right:auto;position:relative;min-height:420px}
+    .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:contrast(0.98) saturate(1.02)}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg, rgba(10,10,10,0.45) 0%, rgba(10,10,10,0.15) 45%, rgba(255,255,255,0) 100%)}
+    .hero-content{position:relative;z-index:3;padding:72px 64px;max-width:760px;color:#fff}
+    .hero-content h1{font-size:84px;line-height:0.95;margin:0 0 18px;font-weight:700;letter-spacing:-1px}
+    .hero-content p{margin:0 0 26px;color:rgba(255,255,255,0.95);opacity:0.95}
+    .cta{display:inline-block;padding:14px 26px;background:#fff;color:#333;border-radius:36px;text-decoration:none;font-weight:600;box-shadow:0 8px 18px rgba(16,24,40,0.08)}
+    @media (max-width:1000px){.hero-content{padding:48px}.hero-content h1{font-size:56px}}
+    @media (max-width:640px){header{padding:8px 0}nav ul{display:none}.hero-card{min-height:360px;border-radius:24px}.hero-content{padding:28px}.hero-content h1{font-size:36px}.page{padding:0 16px;margin:20px auto}}
+    .hero-meta{position:absolute;right:28px;bottom:28px;z-index:4;color:rgba(255,255,255,0.95);font-weight:600}
+    .hero-meta .pill{background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:999px}
+
+    /* items section */
+    .items-section{max-width:1180px;margin:80px auto 40px;text-align:center}
+    .items-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:48px}
+    .items-grid .item{width:180px}
+    .items-grid .item img{width:160px;height:160px;border-radius:50%;object-fit:cover;transition:transform .28s ease,box-shadow .28s ease}
+    .items-grid .item img:hover{transform:scale(1.12);box-shadow:0 12px 28px rgba(0,0,0,0.18)}
+    .items-grid h3{margin-top:16px;font-size:22px;color:#444;font-weight:600}
+
+    /* cards grid */
+    #category-products{max-width:1180px;margin:24px auto 80px;padding:0 16px;display:none}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+    .card{background:#fff;border-radius:14px;box-shadow:0 6px 18px rgba(20,24,40,0.06);overflow:hidden}
+    .card .media{height:220px;background-size:cover;background-position:center;border-bottom:1px solid rgba(0,0,0,0.04)}
+    .card .body{padding:18px}
+    .card h3{margin:0 0 8px;font-size:18px;font-weight:700;color:#111}
+    .card p{margin:8px 0 14px;color:#666;font-size:14px;line-height:1.5}
+    .card .price{font-size:18px;font-weight:700}
+
+    /* cart drawer */
+    .cart-btn{position:relative;cursor:pointer}
+    .cart-badge{position:absolute;top:-8px;right:-8px;background:var(--accent);color:#fff;border-radius:999px;padding:4px 8px;font-weight:700;font-size:12px}
+    #cart-drawer{position:fixed;right:20px;top:80px;width:340px;max-height:70vh;background:#fff;border-radius:12px;box-shadow:0 18px 50px rgba(16,24,40,0.12);overflow:auto;display:none;z-index:999;padding:12px}
+    #cart-drawer h3{margin:8px 0 12px}
+    .cart-item{display:flex;gap:12px;align-items:center;padding:8px 6px;border-bottom:1px solid #f0f0f0}
+    .cart-item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+    .cart-item .meta{flex:1}
+    .cart-item .meta strong{display:block}
+    .cart-footer{display:flex;justify-content:space-between;align-items:center;padding:12px 6px}
+    .small-btn{background:#fff;border:1px solid #eee;padding:8px 10px;border-radius:8px;cursor:pointer}
+
+    @keyframes modalScale {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .modal-content {
+      position: relative;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow: auto;
+      transform: scale(0.7);
+      animation: modalScale 0.3s ease forwards;
+    }
+
+    .modal-header {
+      padding: 24px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 0 24px 24px;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      border: 2px solid #eee;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .payment-option:hover {
+      border-color: #2f3a56;
+      transform: translateX(4px);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #2f3a56;
+      box-shadow: 0 0 0 3px rgba(47, 58, 86, 0.1);
+    }
+
+    .btn {
+      padding: 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn.primary {
+      background: #2f3a56;
+      color: white;
+    }
+
+    .btn.primary:hover {
+      background: #1d2a45;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(47, 58, 86, 0.2);
+    }
+
+    .btn.primary:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='44'><text x='0' y='28' font-family='Poppins, Arial' font-size='24' fill='%232f3a56'>Jharkhand</text></svg>" alt="logo"></div>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="javascript:void(0)" class="active" aria-label="Home page">home</a></li>
+          <li><a href="javascript:void(0)" id="nav-menu" aria-label="Menu">menu</a></li>
+          <li><a href="javascript:void(0)" id="nav-mobile-app" aria-label="Mobile app download">mobile-app</a></li>
+          <li><a href="javascript:void(0)" id="nav-sell" aria-label="Sell your products">sell products</a></li>
+          <li><a href="javascript:void(0)" aria-label="Contact us">contact us</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right" style="display:flex;gap:18px;align-items:center">
+        <div class="icon" title="search" id="icon-search" role="button" tabindex="0" aria-label="Search products">🔍</div>
+        <div id="cart-btn" class="icon cart-btn" title="cart" role="button" tabindex="0" aria-label="Shopping cart">🧺<span id="cart-count" class="cart-badge" style="display:none">0</span></div>
+        <div id="auth-area"></div>
+      </div>
+    </header>
+
+<!-- Sign In Modal -->
+<div id="sign-in-modal" class="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:10000; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:all 0.3s ease;">
+  <div class="modal-overlay" style="position:absolute; inset:0; cursor:pointer;"></div>
+  <div class="modal-content" style="position:relative; background:white; border-radius:14px; box-shadow:0 20px 40px rgba(0,0,0,0.15); width:100%; max-width:450px; overflow:hidden; transform:scale(0.7); animation:modalScale 0.3s ease forwards;">
+
+    <div class="modal-header" style="padding:24px 24px 0; display:flex; justify-content:flex-end;">
+      <button class="close-btn" id="close-modal" style="background:none; border:none; font-size:24px; cursor:pointer; color:#999; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:all 0.2s ease;">&times;</button>
+    </div>
+
+    <div class="form-container" style="padding:0 24px 24px;">
+      <!-- Login Form -->
+      <div id="login-form" class="form active">
+        <h2 style="font-size:28px; color:#2f3a56; margin-bottom:8px; text-align:center;">Welcome Back</h2>
+        <p class="subtitle" style="color:#666; text-align:center; margin-bottom:24px; font-size:15px;">Sign in to your account</p>
+
+        <form id="login-form-element">
+          <div class="input-group" style="margin-bottom:16px;">
+            <input type="email" id="login-email" placeholder="Email" required style="width:100%; padding:16px; border:1px solid #ddd; border-radius:10px; font-size:16px; transition:border-color 0.3s ease, box-shadow 0.3s ease;">
+          </div>
+
+          <div class="input-group" style="margin-bottom:16px;">
+            <input type="password" id="login-password" placeholder="Password" required style="width:100%; padding:16px; border:1px solid #ddd; border-radius:10px; font-size:16px; transition:border-color 0.3s ease, box-shadow 0.3s ease;">
+          </div>
+
+          <button type="submit" class="btn primary" style="width:100%; padding:16px; border:none; border-radius:10px; font-size:16px; font-weight:600; cursor:pointer; transition:all 0.3s ease; background:#2f3a56; color:white;">Login</button>
+        </form>
+
+        <div class="form-switch" style="text-align:center; margin-top:24px; color:#666; font-size:14px;">
+          Don't have an account? <a href="#" id="show-signup" style="color:#ff6b6b; text-decoration:none; font-weight:600; margin-left:4px; cursor:pointer;">Create Account</a>
+        </div>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div id="signup-form" class="form" style="display:none;">
+        <h2 style="font-size:28px; color:#2f3a56; margin-bottom:8px; text-align:center;">Create Account</h2>
+        <p class="subtitle" style="color:#666; text-align:center; margin-bottom:24px; font-size:15px;">Join our platform today</p>
+
+        <form id="signup-form-element">
+          <div class="input-group" style="margin-bottom:16px;">
+            <input type="text" id="signup-name" placeholder="Full Name" required style="width:100%; padding:16px; border:1px solid #ddd; border-radius:10px; font-size:16px; transition:border-color 0.3s ease, box-shadow 0.3s ease;">
+          </div>
+
+          <div class="input-group" style="margin-bottom:16px;">
+            <input type="email" id="signup-email" placeholder="Email" required style="width:100%; padding:16px; border:1px solid #ddd; border-radius:10px; font-size:16px; transition:border-color 0.3s ease, box-shadow 0.3s ease;">
+          </div>
+
+          <div class="input-group" style="margin-bottom:16px;">
+            <input type="password" id="signup-password" placeholder="Password" required style="width:100%; padding:16px; border:1px solid #ddd; border-radius:10px; font-size:16px; transition:border-color 0.3s ease, box-shadow 0.3s ease;">
+          </div>
+
+          <div class="input-group" style="margin-bottom:16px;">
+            <input type="password" id="signup-confirm-password" placeholder="Confirm Password" required style="width:100%; padding:16px; border:1px solid #ddd; border-radius:10px; font-size:16px; transition:border-color 0.3s ease, box-shadow 0.3s ease;">
+          </div>
+
+          <button type="submit" class="btn primary" style="width:100%; padding:16px; border:none; border-radius:10px; font-size:16px; font-weight:600; cursor:pointer; transition:all 0.3s ease; background:#2f3a56; color:white;">Create Account</button>
+        </form>
+
+        <div class="form-switch" style="text-align:center; margin-top:24px; color:#666; font-size:14px;">
+          Already have an account? <a href="#" id="show-login" style="color:#ff6b6b; text-decoration:none; font-weight:600; margin-left:4px; cursor:pointer;">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Modal -->
+<div id="popup-modal" class="popup-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:10001; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:all 0.3s ease;">
+  <div class="popup-overlay" style="position:absolute; inset:0; cursor:pointer;"></div>
+  <div class="popup-content" style="position:relative; background:white; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.2); width:100%; max-width:400px; overflow:hidden; transform:scale(0.7); animation:popupScale 0.3s ease forwards;">
+
+    <div class="popup-header" style="padding:24px 24px 0; display:flex; justify-content:flex-end;">
+      <button class="popup-close-btn" id="popup-close" style="background:none; border:none; font-size:24px; cursor:pointer; color:#999; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:all 0.2s ease;">&times;</button>
+    </div>
+
+    <div class="popup-body" style="padding:0 24px 24px; text-align:center;">
+      <h2 id="popup-title" style="font-size:24px; color:#2f3a56; margin-bottom:12px; font-weight:700;">Success!</h2>
+      <p id="popup-message" style="color:#666; margin-bottom:24px; font-size:16px;">Your message goes here.</p>
+      <button id="popup-action-btn" class="btn primary" style="width:100%; padding:12px; border:none; border-radius:8px; font-size:16px; font-weight:600; cursor:pointer; transition:all 0.3s ease; background:#2f3a56; color:white;">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sell Products Modal -->
+<div id="sell-modal" class="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:10002; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:all 0.3s ease;">
+  <div class="modal-overlay" id="sell-modal-overlay" style="position:absolute; inset:0; cursor:pointer;"></div>
+  <div class="modal-content" style="position:relative; background:white; border-radius:14px; box-shadow:0 20px 40px rgba(0,0,0,0.15); width:100%; max-width:600px; max-height:80vh; overflow:hidden; transform:scale(0.7); animation:modalScale 0.3s ease forwards;">
+
+    <div class="modal-header" style="padding:24px 24px 0; display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0; color:#2f3a56; font-size:24px;">Sell Your Products</h2>
+      <button class="close-btn" id="close-sell-modal" style="background:none; border:none; font-size:24px; cursor:pointer; color:#999; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:all 0.2s ease;">&times;</button>
+    </div>
+
+    <div class="modal-body" style="padding:0 24px 24px; max-height:70vh; overflow-y:auto;">
+      <form id="sell-product-form">
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="product-name" style="display:block; margin-bottom:8px; font-weight:600; color:#333;">Product Name *</label>
+          <input type="text" id="product-name" placeholder="Enter product name" required style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-size:16px; transition:border-color 0.3s ease, box-shadow 0.3s ease;">
+        </div>
+
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="product-description" style="display:block; margin-bottom:8px; font-weight:600; color:#333;">Description *</label>
+          <textarea id="product-description" rows="3" placeholder="Describe your product" required style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-size:16px; transition:border-color 0.3s ease, box-shadow 0.3s ease; resize:vertical;"></textarea>
+        </div>
+
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="product-category" style="display:block; margin-bottom:8px; font-weight:600; color:#333;">Category *</label>
+          <select id="product-category" required style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-size:16px;">
+            <option value="">Select a category</option>
+            <option value="sohrai">Sohrai Art</option>
+            <option value="stone">Stone Carving</option>
+            <option value="lac">Lac Bangles</option>
+            <option value="khadi">Khadi Handloom</option>
+            <option value="bamboo">Bamboo Craft</option>
+            <option value="dhokra">Dhokra Craft</option>
+            <option value="jute">Jute Products</option>
+            <option value="munda">Munda Jewelry</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="product-price" style="display:block; margin-bottom:8px; font-weight:600; color:#333;">Price (₹) *</label>
+          <input type="number" id="product-price" min="1" placeholder="Enter price in INR" required style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-size:16px; transition:border-color 0.3s ease, box-shadow 0.3s ease;">
+        </div>
+
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="product-image" style="display:block; margin-bottom:8px; font-weight:600; color:#333;">Product Image *</label>
+          <input type="file" id="product-image" accept="image/*" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+          <div id="image-preview" style="margin-top:10px; text-align:center; display:none;">
+            <img id="preview-img" src="" alt="Image Preview" style="max-width:200px; max-height:200px; border-radius:8px; box-shadow:0 4px 8px rgba(0,0,0,0.1);">
+          </div>
+        </div>
+
+        <div style="margin-top:24px; text-align:right;">
+          <button type="button" id="cancel-sell" class="small-btn" style="margin-right:10px; padding:10px 20px;">Cancel</button>
+          <button type="submit" class="btn primary" style="padding:10px 20px;">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Search Box -->
+<div id="search-box" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#fff; padding:28px; border-radius:12px; width:90%; max-width:480px; box-shadow:0 8px 30px rgba(0,0,0,0.2); text-align:center;">
+    <h3 style="margin-top:0; font-size:22px;">Search Products</h3>
+    <input id="search-input" type="text" placeholder="Type to search..." style="width:100%; padding:12px 14px; font-size:16px; border:1px solid #ddd; border-radius:8px;">
+    <button id="search-close" style="margin-top:16px; padding:10px 18px; background:#ff6b6b; color:#fff; border:none; border-radius:8px; cursor:pointer;">Close</button>
+  </div>
+</div>
+
+
+<section class="hero-card" role="region" aria-label="Marketplace hero">
+      <div class="hero-bg" style="background-image:url('https://as1.ftcdn.net/jpg/03/11/07/88/1000_F_311078834_6h4cEuUPlVLy7kOQ4MkiYGKouSngstno.jpg');"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1>Explore Authentic<br>Tribal Products</h1>
+        <p>Choose from a diverse collection of original tribal handicrafts, bamboo artistry, handloom textiles, jewelry, natural forest products, and cultural artifacts. Every item reflects the rich heritage of Jharkhand's indigenous communities.</p>
+        <a class="cta" href="#">View Item</a>
+      </div>
+      <div class="hero-meta"><div class="pill">Curated • Local • Sustainable</div></div>
+    </section>
+
+    <section class="items-section">
+      <h2 style="font-size:48px;font-weight:700;margin-bottom:16px;color:#222;">Explore our items</h2>
+      <p style="max-width:900px;margin:0 auto 48px;font-size:18px;color:#444;line-height:1.6;">Choose from a diverse collection featuring authentic tribal crafts and forest‑made products. Our mission is to bring you the richness of Jharkhand’s heritage, one handcrafted creation at a time.</p>
+
+      <div class="items-grid">
+        <div class="item" data-cat="sohrai" role="button" tabindex="0">
+          <img src="https://static.wixstatic.com/media/9dd462_26ad129195cd4ef9951ea06b6f5af41e~mv2.jpg/v1/fill/w_480,h_718,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/9dd462_26ad129195cd4ef9951ea06b6f5af41e~mv2.jpg" alt="Sohrai Art">
+          <h3>Sohrai Art</h3>
+        </div>
+
+        <div class="item" data-cat="stone" role="button" tabindex="0">
+          <img src="https://youngintach.org/public/frontend_assets/images/JHARKHAND-25july24-big5.jpg" alt="Stone Carving">
+          <h3>Stone carving</h3>
+        </div>
+
+        <div class="item" data-cat="lac" role="button" tabindex="0">
+          <img src="https://gaatha.org/wp-content/uploads/usage_1-45.jpg" alt="Lac Bangles">
+          <h3>Lac Bangles</h3>
+        </div>
+
+        <div class="item" data-cat="khadi" role="button" tabindex="0">
+          <img src="https://mysilklove.com/cdn/shop/files/MSL-d1_5f44a7a2-8773-4be3-a038-2f228f8dd7f6.jpg?v=1704882621&width=2048" alt="Khadi Handloom">
+          <h3>Khadi Handloom</h3>
+        </div>
+
+        <div class="item" data-cat="bamboo" role="button" tabindex="0">
+          <img src="https://www.shutterstock.com/image-photo/traditional-market-vietnam-goods-made-600nw-2539097741.jpg" alt="Bamboo Craft">
+          <h3>Bamboo Craft</h3>
+        </div>
+
+        <div class="item" data-cat="dhokra" role="button" tabindex="0">
+          <img src="https://www.shambhavicreations.co.in/cdn/shop/files/LRM_EXPORT_106553940619729_20190719_134929160_1_-min_d333e2aa-657d-4169-8674-bb4af7c05201_1080x.jpg?v=1675081508" alt="Dhokra Craft">
+          <h3>Dhokra Craft</h3>
+        </div>
+
+        <div class="item" data-cat="jute" role="button" tabindex="0">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL9sFTwcHnLpXnjhjnDs4qbD79pxubadesp5G0gG2bK-0hLT20fJHGYcQy0ILA3zKmJsE&usqp=CAU" alt="Jute Products">
+          <h3>Jute Products</h3>
+        </div>
+
+        <div class="item" data-cat="munda" role="button" tabindex="0">
+          <img src="https://cultureandheritage.org/wp-content/uploads/2024/01/image-69.png" alt="Munda Jewelry">
+          <h3>Munda jewelry</h3>
+        </div>
+
+      </div>
+    </section>
+
+    <div id="category-products" aria-live="polite"></div>
+
+
+<section id="download-app" style="text-align:center; margin:80px auto; max-width:1180px;">
+  <h2 style="font-size:42px; font-weight:700; color:#111; margin-bottom:32px;">For Better Experience Download App</h2>
+  <div style="display:flex; justify-content:center; gap:32px; flex-wrap:wrap;">
+    <a href="#" style="display:inline-block;"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" style="height:70px;"></a>
+    <a href="#" style="display:inline-block;"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" style="height:70px;"></a>
+  </div>
+</section>
+
+    <!-- Seller Products Section -->
+    <section id="seller-products" style="margin:80px auto; max-width:1180px; padding:0 16px; display:none;">
+      <h2 style="font-size:42px; font-weight:700; color:#111; margin-bottom:32px; text-align:center;">Products from Local Artisans</h2>
+      <div id="seller-products-container" class="cards">
+        <!-- Seller products will be displayed here -->
+      </div>
+    </section>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" aria-hidden="true">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">Your cart</h3>
+        <button id="close-cart" style="background:none; border:none; font-size:24px; cursor:pointer; color:#999; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:all 0.2s ease;">&times;</button>
+      </div>
+      <div id="cart-list"></div>
+      <div class="cart-footer">
+        <div><strong>Total:</strong> <span id="cart-total">$0.00</span></div>
+        <div>
+          <button id="clear-cart" class="small-btn">Clear</button>
+          <button id="checkout" class="small-btn">Checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Methods Modal -->
+    <div id="payment-modal" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:10000; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:all 0.3s ease;">
+      <div class="modal-content" style="position:relative; background:white; border-radius:14px; box-shadow:0 20px 40px rgba(0,0,0,0.15); width:90%; max-width:500px; max-height:90vh; overflow:auto; transform:scale(0.7); animation:modalScale 0.3s ease forwards;">
+
+        <div class="modal-header" style="padding:24px 24px 0; display:flex; justify-content:space-between; align-items:center;">
+          <h2 style="margin:0; color:#2f3a56; font-size:24px;">Choose Payment Method</h2>
+          <button id="close-payment-modal" style="background:none; border:none; font-size:24px; cursor:pointer; color:#999; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:all 0.2s ease;">&times;</button>
+        </div>
+
+        <div class="modal-body" style="padding:0 24px 24px;">
+          <div id="cart-summary" style="margin-bottom:24px; padding:16px; background:#f8f9fa; border-radius:8px;">
+            <h3 style="margin-top:0; margin-bottom:12px; color:#2f3a56;">Order Summary</h3>
+            <div id="order-details"></div>
+            <div style="border-top:1px solid #eee; padding-top:12px; margin-top:12px;">
+              <div style="display:flex; justify-content:space-between; font-weight:bold;">
+                <span>Total:</span>
+                <span id="final-total">$0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-methods-grid" style="display:grid; gap:16px;">
+            <div class="payment-option upi-payment" style="display:flex; align-items:center; padding:16px; border:2px solid #eee; border-radius:10px; cursor:pointer; transition:all 0.3s ease;">
+              <div style="width:40px; height:40px; background:#f0f0f0; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-right:16px;">
+                <span style="font-size:20px;">💳</span>
+              </div>
+              <div style="flex:1;">
+                <div style="font-weight:600; color:#333;">UPI</div>
+                <div style="font-size:14px; color:#666;">Pay with PhonePe, Google Pay, Paytm</div>
+              </div>
+              <div><span style="color:#2f3a56; font-weight:600;">→</span></div>
+            </div>
+
+            <div class="payment-option gpay-payment" style="display:flex; align-items:center; padding:16px; border:2px solid #eee; border-radius:10px; cursor:pointer; transition:all 0.3s ease;">
+              <div style="width:40px; height:40px; background:#f0f0f0; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-right:16px;">
+                <span style="font-size:20px;">📱</span>
+              </div>
+              <div style="flex:1;">
+                <div style="font-weight:600; color:#333;">Google Pay</div>
+                <div style="font-size:14px; color:#666;">Instant payment with GPay</div>
+              </div>
+              <div><span style="color:#2f3a56; font-weight:600;">→</span></div>
+            </div>
+
+            <div class="payment-option phonepe-payment" style="display:flex; align-items:center; padding:16px; border:2px solid #eee; border-radius:10px; cursor:pointer; transition:all 0.3s ease;">
+              <div style="width:40px; height:40px; background:#f0f0f0; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-right:16px;">
+                <span style="font-size:20px;">📲</span>
+              </div>
+              <div style="flex:1;">
+                <div style="font-weight:600; color:#333;">PhonePe</div>
+                <div style="font-size:14px; color:#666;">Instant payment with PhonePe</div>
+              </div>
+              <div><span style="color:#2f3a56; font-weight:600;">→</span></div>
+            </div>
+
+            <div class="payment-option cards-payment" style="display:flex; align-items:center; padding:16px; border:2px solid #eee; border-radius:10px; cursor:pointer; transition:all 0.3s ease;">
+              <div style="width:40px; height:40px; background:#f0f0f0; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-right:16px;">
+                <span style="font-size:20px;">💳</span>
+              </div>
+              <div style="flex:1;">
+                <div style="font-weight:600; color:#333;">Credit/Debit Cards</div>
+                <div style="font-size:14px; color:#666;">Visa, Mastercard, Rupay</div>
+              </div>
+              <div><span style="color:#2f3a56; font-weight:600;">→</span></div>
+            </div>
+
+            <div class="payment-option cod-payment" style="display:flex; align-items:center; padding:16px; border:2px solid #eee; border-radius:10px; cursor:pointer; transition:all 0.3s ease;">
+              <div style="width:40px; height:40px; background:#f0f0f0; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-right:16px;">
+                <span style="font-size:20px;">📦</span>
+              </div>
+              <div style="flex:1;">
+                <div style="font-weight:600; color:#333;">Cash on Delivery</div>
+                <div style="font-size:14px; color:#666;">Pay when delivered</div>
+              </div>
+              <div><span style="color:#2f3a56; font-weight:600;">→</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPI Payment Screen -->
+    <div id="upi-screen" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:10001; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:all 0.3s ease;">
+      <div class="modal-content" style="position:relative; background:white; border-radius:14px; box-shadow:0 20px 40px rgba(0,0,0,0.15); width:90%; max-width:400px; overflow:hidden; transform:scale(0.7); animation:modalScale 0.3s ease forwards;">
+
+        <div class="modal-header" style="padding:24px 24px 0; display:flex; justify-content:space-between; align-items:center;">
+          <h2 style="margin:0; color:#2f3a56; font-size:24px;">Pay with UPI</h2>
+          <button id="back-to-payment" style="background:none; border:none; font-size:24px; cursor:pointer; color:#999; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:all 0.2s ease;">&larr;</button>
+        </div>
+
+        <div class="modal-body" style="padding:0 24px 24px;">
+          <div style="text-align:center; margin-bottom:24px;">
+            <div style="font-size:60px; margin:20px auto; width:120px; height:120px; display:flex; align-items:center; justify-content:center; background:white; border-radius:50%;">
+              💳
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:16px;">
+            <label for="upi-id" style="display:block; margin-bottom:8px; font-weight:600; color:#333;">Enter UPI ID</label>
+            <input type="text" id="upi-id" placeholder="example@upi" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-size:16px;" autocomplete="off">
+            <div id="upi-error" style="color:#e74c3c; font-size:14px; margin-top:4px; display:none;"></div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:24px;">
+            <label for="upi-name" style="display:block; margin-bottom:8px; font-weight:600; color:#333;">Name on UPI</label>
+            <input type="text" id="upi-name" placeholder="Enter name" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-size:16px;" autocomplete="off">
+          </div>
+
+          <div class="form-group" style="margin-bottom:24px; padding:16px; background:#f8f9fa; border-radius:8px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <span>Amount:</span>
+              <span id="upi-amount" style="font-weight:600;">$0.00</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span>To:</span>
+              <span style="color:#2f3a56; font-weight:600;">merchant@jharkhand</span>
+            </div>
+          </div>
+
+          <button id="proceed-upi" class="btn primary" style="width:100%; padding:16px; border:none; border-radius:10px; font-size:16px; font-weight:600; cursor:pointer; transition:all 0.3s ease; background:#2f3a56; color:white;">Proceed to Pay</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // preload hero image fallback
+    (function(){
+      const el = document.querySelector('.hero-bg');
+      const img = new Image();
+      img.src = el.style.backgroundImage.replace(/url\(['"]?|['"]?\)/g,'');
+      img.onload = ()=>{};
+      img.onerror = ()=>{ el.style.backgroundImage = "url('fallback-hero.jpg')"; };
+    })();
+
+    (function(){
+      const container = document.getElementById('category-products');
+      const items = document.querySelectorAll('.items-grid .item');
+      const cartBtn = document.getElementById('cart-btn');
+      const cartCount = document.getElementById('cart-count');
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartList = document.getElementById('cart-list');
+      const cartTotal = document.getElementById('cart-total');
+      const clearBtn = document.getElementById('clear-cart');
+      const checkoutBtn = document.getElementById('checkout');
+
+      // simple cart using localStorage
+      function loadCart(){
+        try{ return JSON.parse(localStorage.getItem('jh-cart')||'[]'); }catch(e){ return []; }
+      }
+      function saveCart(cart){ localStorage.setItem('jh-cart', JSON.stringify(cart)); }
+
+      function updateCartBadge(){
+        const cart = loadCart();
+        if(cart.length===0){ cartCount.style.display='none'; }
+        else{ cartCount.style.display='inline-block'; cartCount.textContent = cart.reduce((s,i)=>s+i.qty,0); }
+      }
+
+      function renderCart(){
+        const cart = loadCart();
+        cartList.innerHTML = '';
+        let total = 0;
+        cart.forEach((it, idx)=>{
+          total += it.price*it.qty;
+          const el = document.createElement('div');
+          el.className = 'cart-item';
+          el.innerHTML = `<img src="${it.img}" alt="${it.title}" /><div class="meta"><strong>${it.title}</strong><div><label for="qty-${idx}">Qty: </label><input type=number min=1 value="${it.qty}" id="qty-${idx}" data-idx="${idx}" class="qty-input" style="width:60px" aria-label="Quantity for ${it.title}"></div></div><div style="margin-left:8px"><strong>$${(it.price*it.qty).toFixed(2)}</strong></div>`;
+          cartList.appendChild(el);
+        });
+        cartTotal.textContent = `$${total.toFixed(2)}`;
+
+        // attach qty change handlers
+        cartList.querySelectorAll('.qty-input').forEach(input=>{
+          input.addEventListener('change', (e)=>{
+            const idx = Number(e.target.dataset.idx);
+            const val = Math.max(1, Number(e.target.value)||1);
+            const cart = loadCart();
+            cart[idx].qty = val;
+            saveCart(cart);
+            renderCart(); updateCartBadge();
+          });
+        });
+      }
+
+      function addToCart(item){
+        const cart = loadCart();
+        const existing = cart.find(c=>c.title===item.title && c.price===item.price);
+        if(existing){ existing.qty += 1; }
+        else{ cart.push({...item, qty:1}); }
+        saveCart(cart); updateCartBadge();
+        // open drawer to show feedback
+        openCart();
+      }
+
+      function openCart(){ cartDrawer.style.display='block'; cartDrawer.setAttribute('aria-hidden','false'); renderCart(); }
+      function closeCart(){ cartDrawer.style.display='none'; cartDrawer.setAttribute('aria-hidden','true'); }
+
+      // Payment modal functions
+      function showPaymentModal() {
+        // Get cart data
+        const cart = JSON.parse(localStorage.getItem('jh-cart') || '[]');
+        if (cart.length === 0) return;
+
+        // Calculate total
+        const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        const formatter = new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD',
+          minimumFractionDigits: 2
+        });
+
+        // Update cart summary
+        const orderDetailsEl = document.getElementById('order-details');
+        orderDetailsEl.innerHTML = '';
+
+        cart.forEach(item => {
+          const itemEl = document.createElement('div');
+          itemEl.style.display = 'flex';
+          itemEl.style.justifyContent = 'space-between';
+          itemEl.style.marginBottom = '8px';
+          itemEl.innerHTML = `
+            <span>${item.title} × ${item.qty}</span>
+            <span>${formatter.format(item.price * item.qty)}</span>
+          `;
+          orderDetailsEl.appendChild(itemEl);
+        });
+
+        // Update total
+        document.getElementById('final-total').textContent = formatter.format(total);
+
+        // Show modal
+        const modal = document.getElementById('payment-modal');
+        modal.style.display = 'flex';
+        setTimeout(() => {
+          modal.classList.add('active');
+          modal.style.opacity = '1';
+          modal.style.visibility = 'visible';
+        }, 10);
+
+        // Lock body scroll
+        document.body.style.overflow = 'hidden';
+      }
+
+      // Close payment modal
+      function closePaymentModal() {
+        const modal = document.getElementById('payment-modal');
+        modal.classList.remove('active');
+        modal.style.opacity = '0';
+        modal.style.visibility = 'hidden';
+        setTimeout(() => {
+          modal.style.display = 'none';
+          document.body.style.overflow = ''; // Unlock body scroll
+        }, 300);
+      }
+
+      // Show UPI screen
+      function showUPIScreen() {
+        const total = document.getElementById('final-total').textContent;
+        document.getElementById('upi-amount').textContent = total;
+
+        // Hide main payment modal
+        document.getElementById('payment-modal').style.display = 'none';
+
+        // Show UPI screen
+        const upiScreen = document.getElementById('upi-screen');
+        upiScreen.style.display = 'flex';
+        setTimeout(() => {
+          upiScreen.classList.add('active');
+          upiScreen.style.opacity = '1';
+          upiScreen.style.visibility = 'visible';
+        }, 10);
+      }
+
+      // Go back from UPI screen
+      function backToPayment() {
+        document.getElementById('upi-screen').style.display = 'none';
+        document.getElementById('payment-modal').style.display = 'flex';
+      }
+
+      // Process UPI payment
+      function processUPIPayment() {
+        const upiId = document.getElementById('upi-id').value.trim();
+        const upiName = document.getElementById('upi-name').value.trim();
+
+        if (!upiId) {
+          document.getElementById('upi-error').textContent = 'Please enter your UPI ID';
+          document.getElementById('upi-error').style.display = 'block';
+          return;
+        }
+
+        if (!upiName) {
+          document.getElementById('upi-error').textContent = 'Please enter name on UPI';
+          document.getElementById('upi-error').style.display = 'block';
+          return;
+        }
+
+        // Simulate payment processing
+        document.getElementById('upi-error').style.display = 'none';
+        document.getElementById('proceed-upi').disabled = true;
+        document.getElementById('proceed-upi').textContent = 'Processing...';
+
+        // Simulate API call delay
+        setTimeout(() => {
+          // Payment successful
+          alert('Payment successful via UPI! Order confirmed.');
+
+          // Clear cart
+          localStorage.removeItem('jh-cart');
+
+          // Update UI
+          updateCartBadge();
+          closePaymentModal();
+          document.getElementById('upi-screen').style.display = 'none';
+
+          // Reset buttons
+          document.getElementById('proceed-upi').disabled = false;
+          document.getElementById('proceed-upi').textContent = 'Proceed to Pay';
+
+          // Close cart drawer
+          cartDrawer.style.display='none';
+          cartDrawer.setAttribute('aria-hidden','true');
+        }, 2000);
+      }
+
+      cartBtn.addEventListener('click', ()=>{ if(cartDrawer.style.display==='block') closeCart(); else openCart(); });
+      clearBtn.addEventListener('click', ()=>{ localStorage.removeItem('jh-cart'); renderCart(); updateCartBadge(); });
+      document.getElementById('close-cart').addEventListener('click', closeCart);
+      checkoutBtn.addEventListener('click', ()=>{
+        // Check if cart is empty
+        const cart = JSON.parse(localStorage.getItem('jh-cart') || '[]');
+        if (cart.length === 0) {
+          alert('Your cart is empty!');
+          return;
+        }
+
+        // Show payment methods modal
+        showPaymentModal();
+      });
+
+      function renderTemplate(title, cardsHtml){
+        container.style.display = 'block';
+        container.innerHTML = `
+          <h2 style="font-size:40px;margin:18px 0 22px;color:#111;font-weight:700;">${title}</h2>
+          <div class="cards">${cardsHtml}</div>`;
+        container.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+
+      function makeCardsHtml(cards){
+        return cards.map(c=>`<div class="card">
+              <div class="media" style="background-image:url('${c.img}')"></div>
+              <div class="body">
+                <h3>${c.title}</h3>
+                <div style=\"color:#ff6b6b\">★★★★★</div>
+                <p>${c.desc}</p>
+                <div style=\"display:flex;justify-content:space-between;align-items:center\">
+                  <strong class=\"price\">${c.price}</strong>
+                  <button class=\"add-to-cart\" data-title=\"${c.title.replace(/"/g,'&quot;')}\" data-price=\"${Number(String(c.price).replace(/[^0-9.]/g,''))}\" data-img=\"${c.img}\" style=\"border-radius:999px;border:none;background:#fff;box-shadow:0 6px 16px rgba(16,24,40,0.06);width:40px;height:40px;cursor:pointer\">+</button>
+                </div>
+              </div>
+            </div>`).join('');
+      }
+
+      function renderSohrai(){
+        const cards = [
+          {img: 'https://images-eu.ssl-images-amazon.com/images/I/71afznAz4xL._AC_UL495_SR435,495_.jpg', title: 'Sohrai & Khovar Painting Fridge Magnet', desc: 'Sohrai art is a traditional tribal mural art practiced in the villages of Jharkhand', price: '₹120'},
+          {img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQumQ2dnRLRCS5r2LOGmbr7FYTajc8ksszP2Q&s', title: 'Sohrai Painting (Canvas)', desc: 'Sohrai art is a beautiful tribal mural art from Jharkhand', price: '₹180'},
+          {img: 'https://www.memeraki.com/cdn/shop/files/Birds-with-Flowers-in-Sohrai-by-Manikchand-Mahto-2979_2400x.png?v=1726163199', title: 'Sohrai Birds Painting', desc: 'Sohrai art is a traditional tribal mural art practiced in the villages of Jharkhand', price: '₹160'},
+          {img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKMIBfSq7zNYWE-iSePLBjIwJrxUTM0akqsg&s', title: 'Sohrai Cows Painting', desc: 'Sohrai art is a traditional tribal mural art practiced in the villages of Jharkhand', price: '₹240'}
+        ];
+        renderTemplate('Top items near you', makeCardsHtml(cards));
+      }
+
+      function renderStone(){
+        const cards = [
+          {img:'https://m.media-amazon.com/images/I/61n9h-8pDJL._AC_UF894,1000_QL80_.jpg', title:'Pragathi Handicraft Marble/Soapstone Carved Showpiece Elephant', desc:'Decorative Stone Craft in Jharkhand', price:'₹140'},
+          {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBK2o0XnT0cX1oMkqYVsoPdlHpp4JXPEdQeg&s', title:'White Whale Hand Carved Stone Lucky Elephant Figurine', desc:'Decorative Stone Craft in Jharkhand', price:'₹120'},
+          {img:'https://i0.wp.com/utkalikaodisha.com/wp-content/uploads/2025/07/Pro-11-2.jpg?resize=600%2C600&ssl=1', title:'Utkalika JBS Pink Stone Statue', desc:'Decorative Stone Craft in Jharkhand', price:'₹520'},
+          {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGbyIxWPQ7PutWUTN3P47xqw0kdnALn_io-g&s', title:'GiTAGGED Konark Stone Carving Ganesha', desc:'Decorative Stone Craft in Jharkhand', price:'₹215'}
+        ];
+        renderTemplate('Top stone carvings near you', makeCardsHtml(cards));
+      }
+
+      function renderLac(){
+        const cards = [
+          {img:'https://5.imimg.com/data5/SELLER/Default/2021/6/LP/DQ/AH/186340/pure-lac-bangle-red-green.jpeg', title:"Plain Lac Bangles (Red / Green / Maroon)", desc:'Made from natural lac resin', price:'₹514'},
+          {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBhEHRAOhRuP8yMLRxGHsR-qANv0Wg3AwVlQ&s', title:'Stone-Studded Bridal Lac Sets', desc:'Made from natural lac resin', price:'₹322'},
+          {img:'https://5.imimg.com/data5/QA/YG/CT/SELLER-77711115/set-of-2-lac-black-coffee-bangles-500x500.jpg', title:'Tribal Pattern Lac Bangles', desc:'Made from natural lac resin', price:'₹210'},
+          {img:'https://m.media-amazon.com/images/I/810ti1g4qUL._AC_UY1100_.jpg', title:"Kids' Lac Bangles Set", desc:'Made from natural lac resin', price:'$12'}
+        ];
+        renderTemplate('Top items near you', makeCardsHtml(cards));
+      }
+
+      function renderKhadi(){
+        const cards = [
+          {img:'https://mysilklove.com/cdn/shop/files/MSL-d1_5f44a7a2-8773-4be3-a038-2f228f8dd7f6.jpg?v=1704882621&width=2048', title:'Tussar Silk Sarees', desc:'Locally famous design pattern', price:'₹612'},
+          {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-e15w7mzN3nYWbUx7am_gXXh5KREMMFmq6A&s', title:'Tussar Dupattas', desc:'Locally famous design pattern', price:'₹218'},
+          {img:'https://assets.ajio.com/medias/sys_master/root/20230911/jZyc/64ff4675afa4cf41f5d8af0c/-473Wx593H-466562361-black-MODEL.jpg', title:'Tribal printed stoles', desc:'Locally famous design pattern', price:'₹216'},
+          {img:'https://pashtush.in/cdn/shop/files/pashtush-pashmina-pashtush-pashmina-shawl-for-women-handwoven-hand-embroidered-kashmiri-paani-tanka-hand-embroidery-royal-green-50796484362555.jpg?v=1736027162&width=1080', title:'Handwoven shawls', desc:'Locally famous design pattern', price:'₹324'}
+        ];
+        renderTemplate('Top items near you', makeCardsHtml(cards));
+      }
+
+      function renderBamboo(){
+        const cards = [
+          {img:'https://thumbs.dreamstime.com/b/round-woven-basket-collection-displayed-wooden-stands-handcrafted-home-decor-showroom-wicker-baskets-natural-tones-410461715.jpg', title:'Traditional woven baskets', desc:'Best-selling item for urban homes', price:'₹214'},
+          {img:'https://i.etsystatic.com/13132430/r/il/8e522e/6244576530/il_340x270.6244576530_pgvv.jpg', title:'Bamboo dreamcatchers', desc:'Best-selling item for urban homes', price:'₹312'},
+          {img:'https://i.pinimg.com/474x/07/8d/11/078d117e33885225ea29d45470a64ffd.jpg', title:'Bamboo sunburst mirrors', desc:'Best-selling item for urban homes', price:'₹220'},
+          {img:'https://www.kadamhaat.com/cdn/shop/files/wicker-wall-plate-combo-2658581.jpg?v=1763036285&width=900', title:'Wall plates with tribal patterns', desc:'Best-selling item for urban homes', price:'₹315'}
+        ];
+        renderTemplate('Top items near you', makeCardsHtml(cards));
+      }
+
+      function renderDhokra(){
+        const cards = [
+          {img:'https://m.media-amazon.com/images/I/61L0QDYE0-L._AC_UF894,1000_QL80_.jpg', title:'Tribal couple figurine', desc:'Dhokra Craft Jharkhand Products', price:'₹110'},
+          {img:'https://i.etsystatic.com/22524047/r/il/1b7c4c/2555953903/il_570xN.2555953903_86kg.jpg', title:'Village life scene miniatures', desc:'Dhokra Craft Jharkhand Products', price:'₹312'},
+          {img:'https://www.lladro.com/media/catalog/product/cache/20e3309f0ba87e58e5539390b4b2b764/4/4/44673c9584c5b3abd03a3a9f7b8e40160ee3fff1b5af14c807f59baee00d76efa3b9380cc131ac0d94e974c4fe909ccb6689d052ebaacc1b497cf71e681b1b5a.jpg', title:'Hunting scene sculptures', desc:'Dhokra Craft Jharkhand Products', price:'₹412'},
+          {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1ynU6mTnYZ6oDJUHWBcETo74K4u8mdQrjw&s', title:'Bell-metal masks', desc:'Dhokra Craft Jharkhand Products', price:'₹218'},
+          {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi9Qy3n_YrOrRQgq0xBCxYZ7I7p8r04P4tHg&s', title:'Dhokra key holders', desc:'Dhokra Craft Jharkhand Products', price:'₹416'},
+          {img:'https://www.shambhavicreations.co.in/cdn/shop/products/2048x2048_81244a1f-d45f-42cf-93df-0d91366744ba.jpg?v=1676960084', title:'Dhokra candle stand', desc:'Dhokra Craft Jharkhand Products', price:'₹324'}
+        ];
+        renderTemplate('Top items near you', makeCardsHtml(cards));
+      }
+
+      function renderJute(){
+        const cards = [
+          {img:'https://lamansh.in/cdn/shop/files/45-rs-each-on-buying-in-bulk-call-at-8619550223-jute-gift-bags-lamansh-plain-10-7-3-5-inch-jute-bags-for-packing-wedding-favors-giveaways-and-return-gifts-31372215844925_720x.heic?v=1703689324', title:'Set of Jute Bags', desc:'Jharkhandi Jute Products are eco-friendly and sustainable alternatives to plastic products.', price:'₹415'},
+          {img:'https://www.aadivasi.org/storage/product/images/original/01JV47GWS83R8N9YWFMKVJ624Q.jpg', title:'Jute Multipurpose Bag Made by Tribes of Jharkhand (34x40)', desc:'Jharkhandi Jute Products are eco-friendly and sustainable alternatives to plastic products.', price:'₹215'},
+          {img:'https://m.media-amazon.com/images/I/61-nZbt1X4L.jpg', title:'Buy Jharcraft Jute Bag with Sohrai', desc:'Jharkhandi Jute Products are eco-friendly and sustainable alternatives to plastic products.', price:'₹325'},
+          {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwt7COscRqmsXWX1uiRnuirAyrTh5jrgJ11qs8FBoxf-E2G7A0NAqHJNopEFuLLTOE9xc&usqp=CAU', title:'Colourful Jute Bag', desc:'Jharkhandi Jute Products are eco-friendly and sustainable alternatives to plastic products.', price:'₹215'}
+        ];
+        renderTemplate('Top items near you', makeCardsHtml(cards));
+      }
+
+      function renderMunda(){
+        const cards = [
+          {img:'https://www.shyle.in/cdn/shop/files/tattva-turquoise-jadau-tikdi-sequence-pearl-layered-necklace1.jpg?v=1737038196&width=2048', title:'Tadi (Neck Necklace)', desc:'Jharkhand Munda tribal jewelry is known for its unique designs and craftsmanship', price:'₹414'},
+          {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP9Ydt8m2jaek2NSiLUg7CUn8pLEz_lpyUUg&s', title:'Hasli / Hansuli (Metal Neck Collar)', desc:'Jharkhand Munda tribal jewelry is known for its unique designs and craftsmanship', price:'₹212'},
+          {img:'https://img.perniaspopupshop.com/catalog/product/v/i/VINDJ0925163_1.jpg?impolicy=listingimagenew', title:'Beaded Necklaces (Ladi Style)', desc:'Jharkhand Munda tribal jewelry is known for its unique designs and craftsmanship', price:'₹520'},
+          {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrQfxLQRr0s7KlOsgAoYQwf5M3sb--4xRiIw&s', title:'Tribal Bracelets & Bangles', desc:'Jharkhand Munda tribal jewelry is known for its unique designs and craftsmanship', price:'₹615'}
+        ];
+        renderTemplate('Top items near you', makeCardsHtml(cards));
+      }
+
+      // attach handlers
+      items.forEach(it=>{
+        it.addEventListener('click', ()=>{
+          const cat = it.dataset.cat;
+          if(cat === 'sohrai') renderSohrai();
+          else if(cat === 'stone') renderStone();
+          else if(cat === 'lac') renderLac();
+          else if(cat === 'khadi') renderKhadi();
+          else if(cat === 'bamboo') renderBamboo();
+          else if(cat === 'dhokra') renderDhokra();
+          else if(cat === 'jute') renderJute();
+          else if(cat === 'munda') renderMunda();
+        });
+        it.addEventListener('keydown', (e)=>{
+          if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); it.click(); }
+        });
+      });
+
+      // delegate add-to-cart clicks from within category container
+      document.addEventListener('click', (e)=>{
+        const btn = e.target.closest('.add-to-cart');
+        if(!btn) return;
+        const title = btn.dataset.title;
+        const price = Number(btn.dataset.price || 0);
+        const img = btn.dataset.img;
+        addToCart({title, price, img});
+      });
+
+      // scroll to download app section
+      const mobileAppLink = document.getElementById('nav-mobile-app');
+      mobileAppLink.addEventListener('click', ()=>{
+        document.getElementById('download-app').scrollIntoView({behavior:'smooth', block:'start'});
+      });
+
+      // SEARCH FEATURE
+      const searchIcon = document.querySelector('.icon[title="search"]');
+      const searchBox = document.getElementById('search-box');
+      const searchInput = document.getElementById('search-input');
+      const searchClose = document.getElementById('search-close');
+
+      searchIcon.addEventListener('click', ()=>{
+        searchBox.style.display = 'flex';
+        searchInput.focus();
+      });
+
+      searchClose.addEventListener('click', ()=>{
+        searchBox.style.display = 'none';
+        searchInput.value = "";
+      });
+
+      // Live product search across all category items
+      searchInput.addEventListener('input', ()=>{
+        const term = searchInput.value.toLowerCase();
+        if(!term){ container.style.display='none'; return; }
+
+        // collect all products from all categories
+        const allProducts = [];
+        const cats = ['sohrai','stone','lac','khadi','bamboo','dhokra','jute','munda'];
+
+        cats.forEach(cat=>{
+          let temp=[];
+          if(cat==='sohrai') temp = [
+            {img:'https://images-eu.ssl-images-amazon.com/images/I/71afznAz4xL._AC_UL495_SR435,495_.jpg', title:'Sohrai & Khovar Painting Fridge Magnet', desc:'Sohrai art', price:'₹12.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQumQ2dnRLRCS5r2LOGmbr7FYTajc8ksszP2Q&s', title:'Sohrai Painting (Canvas)', desc:'Sohrai art', price:'₹18.00'},
+            {img:'https://www.memeraki.com/cdn/shop/files/Birds-with-Flowers-in-Sohrai-by-Manikchand-Mahto-2979_2400x.png?v=1726163199', title:'Sohrai Birds Painting', desc:'Sohrai art', price:'₹16.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKMIBfSq7zNYWE-iSePLBjIwJrxUTM0akqsg&s', title:'Sohrai Cows Painting', desc:'Sohrai art', price:'₹24.00'}
+          ];
+          if(cat==='stone') temp = [
+            {img:'https://m.media-amazon.com/images/I/61n9h-8pDJL._AC_UF894,1000_QL80_.jpg', title:'Pragathi Handicraft Marble/Soapstone Carved Showpiece Elephant', desc:'Stone Craft', price:'₹14.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBK2o0XnT0cX1oMkqYVsoPdlHpp4JXPEdQeg&s', title:'White Whale Stone Lucky Elephant Figurine', desc:'Stone Craft', price:'₹12.00'},
+            {img:'https://i0.wp.com/utkalikaodisha.com/wp-content/uploads/2025/07/Pro-11-2.jpg?resize=600%2C600&ssl=1', title:'Utkalika JBS Pink Stone Statue', desc:'Stone Craft', price:'₹20.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGbyIxWPQ7PutWUTN3P47xqw0kdnALn_io-g&s', title:'Konark Stone Carving Ganesha', desc:'Stone Craft', price:'₹15.00'}
+          ];
+          if(cat==='lac') temp = [
+            {img:'https://5.imimg.com/data5/SELLER/Default/2021/6/LP/DQ/AH/186340/pure-lac-bangle-red-green.jpeg', title:"Plain Lac Bangles (Red / Green / Maroon)", desc:'Made from natural lac resin', price:'₹14.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBhEHRAOhRuP8yMLRxGHsR-qANv0Wg3AwVlQ&s', title:'Stone-Studded Bridal Lac Sets', desc:'Made from natural lac resin', price:'₹22.00'},
+            {img:'https://5.imimg.com/data5/QA/YG/CT/SELLER-77711115/set-of-2-lac-black-coffee-bangles-500x500.jpg', title:'Tribal Pattern Lac Bangles', desc:'Made from natural lac resin', price:'₹10.00'},
+            {img:'https://m.media-amazon.com/images/I/810ti1g4qUL._AC_UY1100_.jpg', title:"Kids' Lac Bangles Set", desc:'Made from natural lac resin', price:'₹12.00'}
+          ];
+          if(cat==='khadi') temp = [
+            {img:'https://mysilklove.com/cdn/shop/files/MSL-d1_5f44a7a2-8773-4be3-a038-2f228f8dd7f6.jpg?v=1704882621&width=2048', title:'Tussar Silk Sarees', desc:'Locally famous design pattern', price:'₹12.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-e15w7mzN3nYWbUx7am_gXXh5KREMMFmq6A&s', title:'Tussar Dupattas', desc:'Locally famous design pattern', price:'₹18.00'},
+            {img:'https://assets.ajio.com/medias/sys_master/root/20230911/jZyc/64ff4675afa4cf41f5d8af0c/-473Wx593H-466562361-black-MODEL.jpg', title:'Tribal printed stoles', desc:'Locally famous design pattern', price:'₹16.00'},
+            {img:'https://pashtush.in/cdn/shop/files/pashtush-pashmina-pashtush-pashmina-shawl-for-women-handwoven-hand-embroidered-kashmiri-paani-tanka-hand-embroidery-royal-green-50796484362555.jpg?v=1736027162&width=1080', title:'Handwoven shawls', desc:'Locally famous design pattern', price:'₹24.00'}
+          ];
+          if(cat==='bamboo') temp = [
+            {img:'https://thumbs.dreamstime.com/b/round-woven-basket-collection-displayed-wooden-stands-handcrafted-home-decor-showroom-wicker-baskets-natural-tones-410461715.jpg', title:'Traditional woven baskets', desc:'Best-selling item for urban homes', price:'₹14.00'},
+            {img:'https://i.etsystatic.com/13132430/r/il/8e522e/6244576530/il_340x270.6244576530_pgvv.jpg', title:'Bamboo dreamcatchers', desc:'Best-selling item for urban homes', price:'₹12.00'},
+            {img:'https://i.pinimg.com/474x/07/8d/11/078d117e33885225ea29d45470a64ffd.jpg', title:'Bamboo sunburst mirrors', desc:'Best-selling item for urban homes', price:'₹20.00'},
+            {img:'https://www.kadamhaat.com/cdn/shop/files/wicker-wall-plate-combo-2658581.jpg?v=1763036285&width=900', title:'Wall plates with tribal patterns', desc:'Best-selling item for urban homes', price:'₹15.00'}
+          ];
+          if(cat==='dhokra') temp = [
+            {img:'https://m.media-amazon.com/images/I/61L0QDYE0-L._AC_UF894,1000_QL80_.jpg', title:'Tribal couple figurine', desc:'Dhokra Craft Jharkhand Products', price:'₹10.00'},
+            {img:'https://i.etsystatic.com/22524047/r/il/1b7c4c/2555953903/il_570xN.2555953903_86kg.jpg', title:'Village life scene miniatures', desc:'Dhokra Craft Jharkhand Products', price:'₹12.00'},
+            {img:'https://www.lladro.com/media/catalog/product/cache/20e3309f0ba87e58e5539390b4b2b764/4/4/44673c9584c5b3abd03a3a9f7b8e40160ee3fff1b5af14c807f59baee00d76efa3b9380cc131ac0d94e974c4fe909ccb6689d052ebaacc1b497cf71e681b1b5a.jpg', title:'Hunting scene sculptures', desc:'Dhokra Craft Jharkhand Products', price:'₹12.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1ynU6mTnYZ6oDJUHWBcETo74K4u8mdQrjw&s', title:'Bell-metal masks', desc:'Dhokra Craft Jharkhand Products', price:'₹18.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi9Qy3n_YrOrRQgq0xBCxYZ7I7p8r04P4tHg&s', title:'Dhokra key holders', desc:'Dhokra Craft Jharkhand Products', price:'₹16.00'},
+            {img:'https://www.shambhavicreations.co.in/cdn/shop/products/2048x2048_81244a1f-d45f-42cf-93df-0d91366744ba.jpg?v=1676960084', title:'Dhokra candle stand', desc:'Dhokra Craft Jharkhand Products', price:'₹24.00'}
+          ];
+          if(cat==='jute') temp = [
+            {img:'https://lamansh.in/cdn/shop/files/45-rs-each-on-buying-in-bulk-call-at-8619550223-jute-gift-bags-lamansh-plain-10-7-3-5-inch-jute-bags-for-packing-wedding-favors-giveaways-and-return-gifts-31372215844925_720x.heic?v=1703689324', title:'Set of Jute Bags', desc:'Jharkhandi Jute Products are eco-friendly and sustainable alternatives to plastic products.', price:'₹15.00'},
+            {img:'https://www.aadivasi.org/storage/product/images/original/01JV47GWS83R8N9YWFMKVJ624Q.jpg', title:'Jute Multipurpose Bag Made by Tribes of Jharkhand (34x40)', desc:'Jharkhandi Jute Products are eco-friendly and sustainable alternatives to plastic products.', price:'₹15.00'},
+            {img:'https://m.media-amazon.com/images/I/61-nZbt1X4L.jpg', title:'Buy Jharcraft Jute Bag with Sohrai', desc:'Jharkhandi Jute Products are eco-friendly and sustainable alternatives to plastic products.', price:'₹15.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwt7COscRqmsXWX1uiRnuirAyrTh5jrgJ11qs8FBoxf-E2G7A0NAqHJNopEFuLLTOE9xc&usqp=CAU', title:'Colourful Jute Bag', desc:'Jharkhandi Jute Products are eco-friendly and sustainable alternatives to plastic products.', price:'₹15.00'}
+          ];
+          if(cat==='munda') temp = [
+            {img:'https://www.shyle.in/cdn/shop/files/tattva-turquoise-jadau-tikdi-sequence-pearl-layered-necklace1.jpg?v=1737038196&width=2048', title:'Tadi (Neck Necklace)', desc:'Jharkhand Munda tribal jewelry is known for its unique designs and craftsmanship', price:'₹14.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP9Ydt8m2jaek2NSiLUg7CUn8pLEz_lpyUUg&s', title:'Hasli / Hansuli (Metal Neck Collar)', desc:'Jharkhand Munda tribal jewelry is known for its unique designs and craftsmanship', price:'₹12.00'},
+            {img:'https://img.perniaspopupshop.com/catalog/product/v/i/VINDJ0925163_1.jpg?impolicy=listingimagenew', title:'Beaded Necklaces (Ladi Style)', desc:'Jharkhand Munda tribal jewelry is known for its unique designs and craftsmanship', price:'₹20.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrQfxLQRr0s7KlOsgAoYQwf5M3sb--4xRiIw&s', title:'Tribal Bracelets & Bangles', desc:'Jharkhand Munda tribal jewelry is known for its unique designs and craftsmanship', price:'₹15.00'}
+          ];
+
+          allProducts.push(...temp);
+        });
+
+        // Add seller products from localStorage
+        const categoryProducts = JSON.parse(localStorage.getItem('categoryProducts') || '{}');
+        for (const [cat, products] of Object.entries(categoryProducts)) {
+          if (Array.isArray(products)) {
+            const sellerProducts = products.map(p => ({
+              img: p.img,
+              title: p.title,
+              desc: p.desc,
+              price: p.price, // Already in ₹ format
+              category: p.category
+            }));
+            allProducts.push(...sellerProducts);
+          }
+        }
+
+        const filtered = allProducts.filter(p => p.title.toLowerCase().includes(term));
+
+        if(filtered.length === 0){
+          container.style.display='block';
+          container.innerHTML = `<h2>No products found</h2>`;
+        } else {
+          container.style.display='block';
+          container.innerHTML = `<h2 style='font-size:40px;margin:18px 0;'>Search Results</h2><div class='cards'>${filtered.map(p=>`
+            <div class='card'>
+              <div class='media' style="background-image:url('${p.img}')"></div>
+              <div class='body'>
+                <h3>${p.title}</h3>
+                <p>${p.desc}</p>
+                <div style='display:flex;justify-content:space-between;align-items:center'>
+                  <strong class='price'>${p.price}</strong>
+                  <button class='add-to-cart' data-title="${p.title}" data-price="${Number(p.price.replace('₹','').replace('Rs.','').replace('Rs',''))}" data-img="${p.img}" style="border-radius:999px;border:none;background:#fff;box-shadow:0 6px 16px rgba(16,24,40,0.06);width:40px;height:40px;cursor:pointer">+</button>
+                </div>
+              </div>
+            </div>`).join('')}</div>`;
+        }
+      });
+
+
+      // Payment modal event listeners
+      document.getElementById('close-payment-modal').addEventListener('click', closePaymentModal);
+      document.getElementById('back-to-payment').addEventListener('click', backToPayment);
+      document.getElementById('proceed-upi').addEventListener('click', processUPIPayment);
+
+      // Payment option selections
+      document.querySelector('.upi-payment').addEventListener('click', showUPIScreen);
+      document.querySelector('.gpay-payment').addEventListener('click', () => {
+        alert('Google Pay integration would open here');
+      });
+      document.querySelector('.phonepe-payment').addEventListener('click', () => {
+        alert('PhonePe integration would open here');
+      });
+      document.querySelector('.cards-payment').addEventListener('click', () => {
+        alert('Credit/Debit card payment would open here');
+      });
+      document.querySelector('.cod-payment').addEventListener('click', () => {
+        if(confirm('Are you sure you want to proceed with Cash on Delivery?')) {
+          alert('Cash on Delivery order placed! Item(s) will be shipped and payment collected upon delivery.');
+
+          // Clear cart
+          localStorage.removeItem('jh-cart');
+
+          // Update UI
+          updateCartBadge();
+          closePaymentModal();
+
+          // Close cart drawer
+          cartDrawer.style.display='none';
+          cartDrawer.setAttribute('aria-hidden','true');
+        }
+      });
+
+      // Close modal if clicked outside
+      document.getElementById('payment-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          closePaymentModal();
+        }
+      });
+
+      document.getElementById('upi-screen').addEventListener('click', function(e) {
+        if (e.target === this) {
+          backToPayment();
+        }
+      });
+
+      // initialise
+      updateCartBadge();
+
+    })();
+
+    // Sign In Modal Functionality
+    (function() {
+      // DOM Elements
+      const authArea = document.getElementById('auth-area');
+      const modal = document.getElementById('sign-in-modal');
+      const closeModalBtn = document.getElementById('close-modal');
+      const modalOverlay = document.querySelector('#sign-in-modal .modal-overlay');
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const showSignupLink = document.getElementById('show-signup');
+      const showLoginLink = document.getElementById('show-login');
+      const loginFormElement = document.getElementById('login-form-element');
+      const signupFormElement = document.getElementById('signup-form-element');
+
+      // Popup elements
+      const popupModal = document.getElementById('popup-modal');
+      const popupCloseBtn = document.getElementById('popup-close');
+      const popupOverlay = document.querySelector('#popup-modal .popup-overlay');
+      const popupTitle = document.getElementById('popup-title');
+      const popupMessage = document.getElementById('popup-message');
+      const popupActionBtn = document.getElementById('popup-action-btn');
+
+      // Toggle between login and signup forms
+      function showLoginForm() {
+          loginForm.classList.add('active');
+          signupForm.classList.remove('active');
+          signupForm.style.display = 'none';
+          loginForm.style.display = 'block';
+      }
+
+      function showSignupForm() {
+          signupForm.classList.add('active');
+          loginForm.classList.remove('active');
+          loginForm.style.display = 'none';
+          signupForm.style.display = 'block';
+      }
+
+      // Open modal
+      function openModal() {
+          modal.style.display = 'flex';
+          // Trigger animation
+          setTimeout(() => {
+              modal.classList.add('active');
+              modal.style.opacity = '1';
+              modal.style.visibility = 'visible';
+          }, 10);
+          document.body.style.overflow = 'hidden'; // Lock body scroll
+      }
+
+      // Close modal
+      function closeModal() {
+          modal.classList.remove('active');
+          modal.style.opacity = '0';
+          modal.style.visibility = 'hidden';
+          setTimeout(() => {
+              modal.style.display = 'none';
+              document.body.style.overflow = ''; // Unlock body scroll
+          }, 300);
+      }
+
+      // Open popup
+      function openPopup(title, message) {
+          popupTitle.textContent = title;
+          popupMessage.textContent = message;
+          popupModal.style.display = 'flex';
+
+          // Trigger animation
+          setTimeout(() => {
+              popupModal.classList.add('active');
+              popupModal.style.opacity = '1';
+              popupModal.style.visibility = 'visible';
+          }, 10);
+          document.body.style.overflow = 'hidden'; // Lock body scroll
+      }
+
+      // Close popup
+      function closePopup() {
+          popupModal.classList.remove('active');
+          popupModal.style.opacity = '0';
+          popupModal.style.visibility = 'hidden';
+          setTimeout(() => {
+              popupModal.style.display = 'none';
+              document.body.style.overflow = ''; // Unlock body scroll
+          }, 300);
+      }
+
+      // Validate form fields
+      function validateForm(formType) {
+          let isValid = true;
+
+          if (formType === 'login') {
+              const email = document.getElementById('login-email').value.trim();
+              const password = document.getElementById('login-password').value.trim();
+
+              if (!email) {
+                  showError('login-email', 'Email is required');
+                  isValid = false;
+              } else {
+                  clearError('login-email');
+              }
+
+              if (!password) {
+                  showError('login-password', 'Password is required');
+                  isValid = false;
+              } else {
+                  clearError('login-password');
+              }
+          } else if (formType === 'signup') {
+              const name = document.getElementById('signup-name').value.trim();
+              const email = document.getElementById('signup-email').value.trim();
+              const password = document.getElementById('signup-password').value.trim();
+              const confirmPassword = document.getElementById('signup-confirm-password').value.trim();
+
+              if (!name) {
+                  showError('signup-name', 'Full name is required');
+                  isValid = false;
+              } else {
+                  clearError('signup-name');
+              }
+
+              if (!email) {
+                  showError('signup-email', 'Email is required');
+                  isValid = false;
+              } else {
+                  clearError('signup-email');
+              }
+
+              if (!password) {
+                  showError('signup-password', 'Password is required');
+                  isValid = false;
+              } else if (password.length < 6) {
+                  showError('signup-password', 'Password must be at least 6 characters');
+                  isValid = false;
+              } else {
+                  clearError('signup-password');
+              }
+
+              if (!confirmPassword) {
+                  showError('signup-confirm-password', 'Please confirm your password');
+                  isValid = false;
+              } else if (password !== confirmPassword) {
+                  showError('signup-confirm-password', 'Passwords do not match');
+                  isValid = false;
+              } else {
+                  clearError('signup-confirm-password');
+              }
+          }
+
+          return isValid;
+      }
+
+      // Save user to localStorage
+      function saveUser(name, email, password) {
+          const user = {
+              name: name,
+              email: email,
+              password: password
+          };
+          localStorage.setItem('user', JSON.stringify(user));
+      }
+
+      // Get user from localStorage
+      function getUser() {
+          const user = localStorage.getItem('user');
+          return user ? JSON.parse(user) : null;
+      }
+
+      // Login user
+      function loginUser(email, password) {
+          const user = getUser();
+          if (user && user.email === email && user.password === password) {
+              return true;
+          }
+          return false;
+      }
+
+      // Show error message
+      function showError(inputId, message) {
+          const input = document.getElementById(inputId);
+          let errorElement = document.getElementById(`${inputId}-error`);
+
+          if (!errorElement) {
+              errorElement = document.createElement('div');
+              errorElement.id = `${inputId}-error`;
+              errorElement.className = 'error-message';
+              errorElement.style.color = '#e74c3c';
+              errorElement.style.fontSize = '14px';
+              errorElement.style.marginTop = '4px';
+              errorElement.style.display = 'block';
+              input.parentNode.insertBefore(errorElement, input.nextSibling);
+          }
+
+          errorElement.textContent = message;
+          errorElement.style.display = 'block';
+          input.style.borderColor = '#e74c3c';
+      }
+
+      // Clear error message
+      function clearError(inputId) {
+          const input = document.getElementById(inputId);
+          const errorElement = document.getElementById(`${inputId}-error`);
+
+          if (errorElement) {
+              errorElement.style.display = 'none';
+          }
+          input.style.borderColor = '#ddd';
+      }
+
+      // Render authentication UI based on login state
+      function renderAuthUI() {
+          const user = getUser();
+          const authArea = document.getElementById('auth-area');
+
+          if (user) {
+              // User is logged in - show user icon
+              authArea.innerHTML = `
+                <div class="user-icon" style="width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#20304b; cursor:pointer; transition:transform 0.2s ease;" title="Account">
+                  👤
+                  <div id="user-dropdown" style="display:none; position:absolute; right:0; top:48px; background:#fff; box-shadow:0 10px 30px rgba(0,0,0,0.12); padding:12px; border-radius:8px; min-width:160px; z-index:2000;">
+                    <a href="#" id="my-profile" style="display:block;padding:8px 6px;color:#111;text-decoration:none;border-radius:6px">Profile</a>
+                    <a href="#" id="my-orders" style="display:block;padding:8px 6px;color:#111;text-decoration:none;border-radius:6px">My Orders</a>
+                    <button id="logout-btn-new" style="display:block;width:100%;margin-top:8px;padding:8px;background:#fff;border:1px solid #eee;border-radius:6px;cursor:pointer">Logout</button>
+                  </div>
+                </div>
+              `;
+
+              // Add event listeners for the user icon and dropdown
+              const userIcon = authArea.querySelector('.user-icon');
+              const userDropdown = authArea.querySelector('#user-dropdown');
+              const logoutBtn = authArea.querySelector('#logout-btn-new');
+
+              userIcon.addEventListener('click', (e) => {
+                  e.stopPropagation();
+                  const dropdown = userDropdown;
+                  const isVisible = dropdown.style.display !== 'none';
+                  dropdown.style.display = isVisible ? 'none' : 'block';
+              });
+
+              // Close dropdown on outside click
+              document.addEventListener('click', (e) => {
+                  if (!userIcon.contains(e.target)) {
+                      userDropdown.style.display = 'none';
+                  }
+              });
+
+              // Logout functionality
+              logoutBtn.addEventListener('click', () => {
+                 logoutUser();
+              });
+
+              // Add hover effect
+              userIcon.addEventListener('mouseenter', () => {
+                  userIcon.style.transform = 'scale(1.05)';
+              });
+
+              userIcon.addEventListener('mouseleave', () => {
+                  userIcon.style.transform = 'scale(1)';
+              });
+          } else {
+              // User is not logged in - show sign in button
+              authArea.innerHTML = `
+                <button id="sign-in-btn" class="sign-in-btn" style="background:#20304b; color:#fff; border-radius:20px; padding:10px 18px; cursor:pointer; font-weight:600; border:none;">
+                  Sign In
+                </button>
+              `;
+
+              // Add event listener to sign in button
+              document.getElementById('sign-in-btn').addEventListener('click', openModal);
+          }
+      }
+
+      // Logout user and update UI
+      function logoutUser() {
+          localStorage.removeItem('user');
+          renderAuthUI();
+      }
+
+      // Event Listeners
+      document.getElementById('auth-area').addEventListener('click', function(e) {
+          if (e.target.id === 'sign-in-btn') {
+              openModal();
+          }
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+
+      modalOverlay.addEventListener('click', function(e) {
+          if (e.target === modalOverlay) {
+              closeModal();
+          }
+      });
+
+      // Popup event listeners
+      popupCloseBtn.addEventListener('click', closePopup);
+      popupActionBtn.addEventListener('click', closePopup);
+      popupOverlay.addEventListener('click', function(e) {
+          if (e.target === popupOverlay) {
+              closePopup();
+          }
+      });
+
+      showSignupLink.addEventListener('click', function(e) {
+          e.preventDefault();
+          showSignupForm();
+      });
+
+      showLoginLink.addEventListener('click', function(e) {
+          e.preventDefault();
+          showLoginForm();
+      });
+
+      // Login form submission
+      loginFormElement.addEventListener('submit', function(e) {
+          e.preventDefault();
+
+          if (validateForm('login')) {
+              // Get form values
+              const email = document.getElementById('login-email').value.trim();
+              const password = document.getElementById('login-password').value.trim();
+
+              // Check against localStorage saved user
+              if (loginUser(email, password)) {
+                  // Save user to localStorage (for consistency)
+                  const user = getUser();
+                  localStorage.setItem('user', JSON.stringify({
+                      name: user.name || email.split('@')[0],
+                      email: email,
+                      password: password
+                  }));
+
+                  // Show logged in popup
+                  openPopup('Logged In', 'You are successfully logged in.');
+                  closeModal(); // Close the sign in modal
+
+                  // Update UI to show profile
+                  renderAuthUI();
+              } else {
+                  // Show error under input
+                  showError('login-password', 'Invalid email or password');
+              }
+          }
+      });
+
+      // Signup form submission
+      signupFormElement.addEventListener('submit', function(e) {
+          e.preventDefault();
+
+          if (validateForm('signup')) {
+              // Get form values
+              const name = document.getElementById('signup-name').value.trim();
+              const email = document.getElementById('signup-email').value.trim();
+              const password = document.getElementById('signup-password').value.trim();
+
+              // Save demo account in localStorage
+              saveUser(name, email, password);
+
+              // Show account created popup
+              openPopup('Account Created!', 'Your account has been successfully created.');
+
+              // Close the sign-in modal
+              closeModal();
+
+              // Update UI to show profile
+              renderAuthUI();
+          }
+      });
+
+      // Close modal with Escape key
+      document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && modal.style.display !== 'none') {
+              closeModal();
+          }
+
+          if (e.key === 'Escape' && popupModal.style.display !== 'none') {
+              closePopup();
+          }
+      });
+
+      // Initialize on page load
+      renderAuthUI();
+
+      // Listen for storage changes (in case login happens from another tab)
+      window.addEventListener('storage', (e) => {
+          if (e.key === 'user') {
+              renderAuthUI();
+          }
+      });
+    })();
+
+    // Seller functionality
+    (function() {
+      // DOM Elements for seller modal
+      const sellModal = document.getElementById('sell-modal');
+      const sellModalOverlay = document.getElementById('sell-modal-overlay');
+      const closeSellModalBtn = document.getElementById('close-sell-modal');
+      const cancelSellBtn = document.getElementById('cancel-sell');
+      const sellForm = document.getElementById('sell-product-form');
+      const productImageInput = document.getElementById('product-image');
+      const imagePreview = document.getElementById('image-preview');
+      const previewImg = document.getElementById('preview-img');
+      const navSellLink = document.getElementById('nav-sell');
+
+      // Open sell modal
+      function openSellModal() {
+        sellModal.style.display = 'flex';
+        setTimeout(() => {
+          sellModal.classList.add('active');
+          sellModal.style.opacity = '1';
+          sellModal.style.visibility = 'visible';
+        }, 10);
+        document.body.style.overflow = 'hidden';
+      }
+
+      // Close sell modal
+      function closeSellModal() {
+        sellModal.classList.remove('active');
+        sellModal.style.opacity = '0';
+        sellModal.style.visibility = 'hidden';
+        setTimeout(() => {
+          sellModal.style.display = 'none';
+          document.body.style.overflow = '';
+        }, 300);
+      }
+
+      // Show image preview
+      productImageInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(event) {
+            previewImg.src = event.target.result;
+            imagePreview.style.display = 'block';
+          }
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // Form submission
+      sellForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Get form values
+        const productName = document.getElementById('product-name').value.trim();
+        const productDescription = document.getElementById('product-description').value.trim();
+        const productCategory = document.getElementById('product-category').value;
+        const productPrice = parseFloat(document.getElementById('product-price').value);
+        const productImageFile = productImageInput.files[0];
+
+        // Validate form
+        if (!productName || !productDescription || !productCategory || !productPrice || !productImageFile) {
+          alert('Please fill in all required fields and select an image.');
+          return;
+        }
+
+        if (productPrice <= 0) {
+          alert('Price must be greater than 0.');
+          return;
+        }
+
+        // Process image (in a real app, this would upload to a server)
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const product = {
+            id: Date.now().toString(), // Simple ID generation
+            title: productName,
+            desc: productDescription,
+            category: productCategory,
+            price: `₹${productPrice.toFixed(2)}`,
+            img: event.target.result, // Data URL of the image
+            seller: 'Local Artisan', // Would be actual seller name in real app
+            addedAt: new Date().toISOString()
+          };
+
+          // Get existing category products from localStorage
+          let categoryProducts = JSON.parse(localStorage.getItem('categoryProducts') || '{}');
+
+          // Initialize the category array if it doesn't exist
+          if (!categoryProducts[productCategory]) {
+            categoryProducts[productCategory] = [];
+          }
+
+          // Add the new product to its category
+          categoryProducts[productCategory].push(product);
+
+          // Save updated category products to localStorage
+          localStorage.setItem('categoryProducts', JSON.stringify(categoryProducts));
+
+          // Show success message
+          if (confirm('Product added successfully! Would you like to view it in the ' + productCategory + ' category?')) {
+            // Close modal and reset form
+            closeSellModal();
+            sellForm.reset();
+            imagePreview.style.display = 'none';
+            previewImg.src = '';
+
+            // Scroll to the category products section
+            const catProductsSection = document.getElementById('category-products');
+            if (catProductsSection) {
+              catProductsSection.style.display = 'block';
+              setTimeout(() => {
+                catProductsSection.scrollIntoView({ behavior: 'smooth' });
+
+                // Call the appropriate category render function after a small delay to ensure scroll happens
+                setTimeout(() => {
+                  if (productCategory === 'sohrai') {
+                    renderSohrai();
+                  } else if (productCategory === 'stone') {
+                    renderStone();
+                  } else if (productCategory === 'lac') {
+                    renderLac();
+                  } else if (productCategory === 'khadi') {
+                    renderKhadi();
+                  } else if (productCategory === 'bamboo') {
+                    renderBamboo();
+                  } else if (productCategory === 'dhokra') {
+                    renderDhokra();
+                  } else if (productCategory === 'jute') {
+                    renderJute();
+                  } else if (productCategory === 'munda') {
+                    renderMunda();
+                  }
+                }, 300);
+              }, 100); // Small delay to ensure display is set
+            }
+          } else {
+            // Close modal and reset form
+            closeSellModal();
+            sellForm.reset();
+            imagePreview.style.display = 'none';
+            previewImg.src = '';
+          }
+
+          // Update the "Products from Local Artisans" section to include the new product
+          loadSellerProducts();
+        }
+
+        reader.readAsDataURL(productImageFile);
+      });
+
+      // Event listeners for sell modal
+      navSellLink?.addEventListener('click', openSellModal);
+      closeSellModalBtn?.addEventListener('click', closeSellModal);
+      cancelSellBtn?.addEventListener('click', closeSellModal);
+      sellModalOverlay?.addEventListener('click', function(e) {
+        if (e.target === sellModalOverlay) {
+          closeSellModal();
+        }
+      });
+
+      // Close with Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && sellModal.style.display !== 'none') {
+          closeSellModal();
+        }
+      });
+
+      // Function to merge seller products with existing category products
+      function mergeSellerProductsIntoCategories() {
+        const categoryProducts = JSON.parse(localStorage.getItem('categoryProducts') || '{}');
+
+        // Loop through each category and append seller products if available
+        for (const [category, products] of Object.entries(categoryProducts)) {
+          if (products && products.length > 0) {
+            // Get the existing products for this category
+            const existingFunctionName = `render${category.charAt(0).toUpperCase() + category.slice(1)}`;
+            if (window[existingFunctionName + 'Original']) {
+              // If we have the original function, call it to get the original products
+              // For this implementation, we'll use the approach that looks for category-specific arrays in the original code
+
+              // Since the original code has hardcoded arrays for each category,
+              // we'll need to update the respective render functions to include seller products
+              // For now, let's store the seller products by category in a separate location
+              // and modify the existing render functions dynamically
+
+              // We'll handle this in the search functionality and in a separate function
+            }
+          }
+        }
+      }
+
+      // Function to load and display seller products separately
+      function loadSellerProducts() {
+        const categoryProducts = JSON.parse(localStorage.getItem('categoryProducts') || '{}');
+        const container = document.getElementById('seller-products-container');
+        const section = document.getElementById('seller-products');
+
+        // Get all seller products from all categories
+        let allSellerProducts = [];
+        for (const [category, products] of Object.entries(categoryProducts)) {
+          if (Array.isArray(products)) {
+            allSellerProducts = allSellerProducts.concat(products);
+          }
+        }
+
+        if (allSellerProducts.length > 0) {
+          // Show the section
+          section.style.display = 'block';
+
+          // Clear the container
+          container.innerHTML = '';
+
+          // Create product cards for each seller product
+          allSellerProducts.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+              <div class="media" style="background-image:url('${product.img}')"></div>
+              <div class="body">
+                <h3>${product.title}</h3>
+                <div style="color:#ff6b6b">★★★★★</div>
+                <p>${product.desc}</p>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <strong class="price">${product.price.replace('$', '₹')}</strong>
+                  <button class="add-to-cart" data-title="${product.title.replace(/"/g,'&quot;')}" data-price="${Number(product.price.replace(/[^0-9.]/g,''))}" data-img="${product.img}" style="border-radius:999px;border:none;background:#fff;box-shadow:0 6px 16px rgba(16,24,40,0.06);width:40px;height:40px;cursor:pointer">+</button>
+                </div>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+
+          // Add event delegation for the 'Add to Cart' buttons
+          container.addEventListener('click', (e) => {
+            const btn = e.target.closest('.add-to-cart');
+            if (btn) {
+              const title = btn.dataset.title;
+              const price = Number(btn.dataset.price || 0);
+              const img = btn.dataset.img;
+
+              // Add to cart function
+              const cart = JSON.parse(localStorage.getItem('jh-cart') || '[]');
+              const existing = cart.find(c => c.title === title && c.price === price);
+
+              if (existing) {
+                existing.qty += 1;
+              } else {
+                cart.push({title, price, img, qty: 1});
+              }
+
+              localStorage.setItem('jh-cart', JSON.stringify(cart));
+
+              // Update cart badge
+              const cartBtn = document.getElementById('cart-btn');
+              const cartCount = document.getElementById('cart-count');
+              const cartItems = cart.reduce((sum, item) => sum + item.qty, 0);
+
+              if (cartItems > 0) {
+                cartCount.style.display = 'inline-block';
+                cartCount.textContent = cartItems;
+              } else {
+                cartCount.style.display = 'none';
+              }
+
+              // Show feedback
+              alert(`${title} added to cart!`);
+            }
+          });
+        } else {
+          // Hide the section if no seller products
+          section.style.display = 'none';
+        }
+      }
+
+      // Function to integrate seller products into existing category rendering
+      function integrateSellerProducts() {
+        // Store the original rendering functions
+        const originalRenderSohrai = window.renderSohrai;
+        const originalRenderStone = window.renderStone;
+        const originalRenderLac = window.renderLac;
+        const originalRenderKhadi = window.renderKhadi;
+        const originalRenderBamboo = window.renderBamboo;
+        const originalRenderDhokra = window.renderDhokra;
+        const originalRenderJute = window.renderJute;
+        const originalRenderMunda = window.renderMunda;
+
+        // Override the render functions to include seller products
+        window.renderSohrai = function() {
+          const sellerProducts = JSON.parse(localStorage.getItem('categoryProducts') || '{}');
+          const sellerSohrai = sellerProducts.sohrai || [];
+
+          const originalCards = [
+            {img:'https://images-eu.ssl-images-amazon.com/images/I/71afznAz4xL._AC_UL495_SR435,495_.jpg', title: 'Sohrai & Khovar Painting Fridge Magnet', desc: 'Sohrai art is a traditional tribal mural art practiced in the villages of Jharkhand', price: '₹12.00'},
+            {img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQumQ2dnRLRCS5r2LOGmbr7FYTajc8ksszP2Q&s', title: 'Sohrai Painting (Canvas)', desc: 'Sohrai art is a beautiful tribal mural art from Jharkhand', price: '₹18.00'},
+            {img: 'https://www.memeraki.com/cdn/shop/files/Birds-with-Flowers-in-Sohrai-by-Manikchand-Mahto-2979_2400x.png?v=1726163199', title: 'Sohrai Birds Painting', desc: 'Sohrai art is a traditional tribal mural art practiced in the villages of Jharkhand', price: '₹16.00'},
+            {img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKMIBfSq7zNYWE-iSePLBjIwJrxUTM0akqsg&s', title: 'Sohrai Cows Painting', desc: 'Sohrai art is a traditional tribal mural art practiced in the villages of Jharkhand', price: '₹24.00'}
+          ];
+
+          // Combine original and seller products
+          const allCards = originalCards.concat(sellerSohrai.map(p => ({
+            img: p.img,
+            title: p.title,
+            desc: p.desc,
+            price: p.price
+          })));
+
+          renderTemplate('Top items near you', makeCardsHtml(allCards));
+        };
+
+        window.renderStone = function() {
+          const sellerProducts = JSON.parse(localStorage.getItem('categoryProducts') || '{}');
+          const sellerStone = sellerProducts.stone || [];
+
+          const originalCards = [
+            {img:'https://m.media-amazon.com/images/I/61n9h-8pDJL._AC_UF894,1000_QL80_.jpg', title:'Pragathi Handicraft Marble/Soapstone Carved Showpiece Elephant', desc:'Decorative Stone Craft in Jharkhand', price:'₹14.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBK2o0XnT0cX1oMkqYVsoPdlHpp4JXPEdQeg&s', title:'White Whale Hand Carved Stone Lucky Elephant Figurine', desc:'Decorative Stone Craft in Jharkhand', price:'₹12.00'},
+            {img:'https://i0.wp.com/utkalikaodisha.com/wp-content/uploads/2025/07/Pro-11-2.jpg?resize=600%2C600&ssl=1', title:'Utkalika JBS Pink Stone Statue', desc:'Decorative Stone Craft in Jharkhand', price:'₹20.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGbyIxWPQ7PutWUTN3P47xqw0kdnALn_io-g&s', title:'GiTAGGED Konark Stone Carving Ganesha', desc:'Decorative Stone Craft in Jharkhand', price:'₹15.00'}
+          ];
+
+          // Combine original and seller products
+          const allCards = originalCards.concat(sellerStone.map(p => ({
+            img: p.img,
+            title: p.title,
+            desc: p.desc,
+            price: p.price
+          })));
+
+          renderTemplate('Top stone carvings near you', makeCardsHtml(allCards));
+        };
+
+        window.renderLac = function() {
+          const sellerProducts = JSON.parse(localStorage.getItem('categoryProducts') || '{}');
+          const sellerLac = sellerProducts.lac || [];
+
+          const originalCards = [
+            {img:'https://5.imimg.com/data5/SELLER/Default/2021/6/LP/DQ/AH/186340/pure-lac-bangle-red-green.jpeg', title:"Plain Lac Bangles (Red / Green / Maroon)", desc:'Made from natural lac resin', price:'₹14.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBhEHRAOhRuP8yMLRxGHsR-qANv0Wg3AwVlQ&s', title:'Stone-Studded Bridal Lac Sets', desc:'Made from natural lac resin', price:'₹22.00'},
+            {img:'https://5.imimg.com/data5/QA/YG/CT/SELLER-77711115/set-of-2-lac-black-coffee-bangles-500x500.jpg', title:'Tribal Pattern Lac Bangles', desc:'Made from natural lac resin', price:'₹10.00'},
+            {img:'https://m.media-amazon.com/images/I/810ti1g4qUL._AC_UY1100_.jpg', title:"Kids' Lac Bangles Set", desc:'Made from natural lac resin', price:'₹12.00'}
+          ];
+
+          // Combine original and seller products
+          const allCards = originalCards.concat(sellerLac.map(p => ({
+            img: p.img,
+            title: p.title,
+            desc: p.desc,
+            price: p.price
+          })));
+
+          renderTemplate('Top items near you', makeCardsHtml(allCards));
+        };
+
+        window.renderKhadi = function() {
+          const sellerProducts = JSON.parse(localStorage.getItem('categoryProducts') || '{}');
+          const sellerKhadi = sellerProducts.khadi || [];
+
+          const originalCards = [
+            {img:'https://mysilklove.com/cdn/shop/files/MSL-d1_5f44a7a2-8773-4be3-a038-2f228f8dd7f6.jpg?v=1704882621&width=2048', title:'Tussar Silk Sarees', desc:'Locally famous design pattern', price:'₹12.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-e15w7mzN3nYWbUx7am_gXXh5KREMMFmq6A&s', title:'Tussar Dupattas', desc:'Locally famous design pattern', price:'₹18.00'},
+            {img:'https://assets.ajio.com/medias/sys_master/root/20230911/jZyc/64ff4675afa4cf41f5d8af0c/-473Wx593H-466562361-black-MODEL.jpg', title:'Tribal printed stoles', desc:'Locally famous design pattern', price:'₹16.00'},
+            {img:'https://pashtush.in/cdn/shop/files/pashtush-pashmina-pashtush-pashmina-shawl-for-women-handwoven-hand-embroidered-kashmiri-paani-tanka-hand-embroidery-royal-green-50796484362555.jpg?v=1736027162&width=1080', title:'Handwoven shawls', desc:'Locally famous design pattern', price:'₹24.00'}
+          ];
+
+          // Combine original and seller products
+          const allCards = originalCards.concat(sellerKhadi.map(p => ({
+            img: p.img,
+            title: p.title,
+            desc: p.desc,
+            price: p.price
+          })));
+
+          renderTemplate('Top items near you', makeCardsHtml(allCards));
+        };
+
+        window.renderBamboo = function() {
+          const sellerProducts = JSON.parse(localStorage.getItem('categoryProducts') || '{}');
+          const sellerBamboo = sellerProducts.bamboo || [];
+
+          const originalCards = [
+            {img:'https://thumbs.dreamstime.com/b/round-woven-basket-collection-displayed-wooden-stands-handcrafted-home-decor-showroom-wicker-baskets-natural-tones-410461715.jpg', title:'Traditional woven baskets', desc:'Best-selling item for urban homes', price:'₹14.00'},
+            {img:'https://i.etsystatic.com/13132430/r/il/8e522e/6244576530/il_340x270.6244576530_pgvv.jpg', title:'Bamboo dreamcatchers', desc:'Best-selling item for urban homes', price:'₹12.00'},
+            {img:'https://i.pinimg.com/474x/07/8d/11/078d117e33885225ea29d45470a64ffd.jpg', title:'Bamboo sunburst mirrors', desc:'Best-selling item for urban homes', price:'₹20.00'},
+            {img:'https://www.kadamhaat.com/cdn/shop/files/wicker-wall-plate-combo-2658581.jpg?v=1763036285&width=900', title:'Wall plates with tribal patterns', desc:'Best-selling item for urban homes', price:'₹15.00'}
+          ];
+
+          // Combine original and seller products
+          const allCards = originalCards.concat(sellerBamboo.map(p => ({
+            img: p.img,
+            title: p.title,
+            desc: p.desc,
+            price: p.price
+          })));
+
+          renderTemplate('Top items near you', makeCardsHtml(allCards));
+        };
+
+        window.renderDhokra = function() {
+          const sellerProducts = JSON.parse(localStorage.getItem('categoryProducts') || '{}');
+          const sellerDhokra = sellerProducts.dhokra || [];
+
+          const originalCards = [
+            {img:'https://m.media-amazon.com/images/I/61L0QDYE0-L._AC_UF894,1000_QL80_.jpg', title:'Tribal couple figurine', desc:'Dhokra Craft Jharkhand Products', price:'₹10.00'},
+            {img:'https://i.etsystatic.com/22524047/r/il/1b7c4c/2555953903/il_570xN.2555953903_86kg.jpg', title:'Village life scene miniatures', desc:'Dhokra Craft Jharkhand Products', price:'₹12.00'},
+            {img:'https://www.lladro.com/media/catalog/product/cache/20e3309f0ba87e58e5539390b4b2b764/4/4/44673c9584c5b3abd03a3a9f7b8e40160ee3fff1b5af14c807f59baee00d76efa3b9380cc131ac0d94e974c4fe909ccb6689d052ebaacc1b497cf71e681b1b5a.jpg', title:'Hunting scene sculptures', desc:'Dhokra Craft Jharkhand Products', price:'₹12.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt1ynU6mTnYZ6oDJUHWBcETo74K4u8mdQrjw&s', title:'Bell-metal masks', desc:'Dhokra Craft Jharkhand Products', price:'₹18.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi9Qy3n_YrOrRQgq0xBCxYZ7I7p8r04P4tHg&s', title:'Dhokra key holders', desc:'Dhokra Craft Jharkhand Products', price:'₹16.00'},
+            {img:'https://www.shambhavicreations.co.in/cdn/shop/products/2048x2048_81244a1f-d45f-42cf-93df-0d91366744ba.jpg?v=1676960084', title:'Dhokra candle stand', desc:'Dhokra Craft Jharkhand Products', price:'₹24.00'}
+          ];
+
+          // Combine original and seller products
+          const allCards = originalCards.concat(sellerDhokra.map(p => ({
+            img: p.img,
+            title: p.title,
+            desc: p.desc,
+            price: p.price
+          })));
+
+          renderTemplate('Top items near you', makeCardsHtml(allCards));
+        };
+
+        window.renderJute = function() {
+          const sellerProducts = JSON.parse(localStorage.getItem('categoryProducts') || '{}');
+          const sellerJute = sellerProducts.jute || [];
+
+          const originalCards = [
+            {img:'https://lamansh.in/cdn/shop/files/45-rs-each-on-buying-in-bulk-call-at-8619550223-jute-gift-bags-lamansh-plain-10-7-3-5-inch-jute-bags-for-packing-wedding-favors-giveaways-and-return-gifts-31372215844925_720x.heic?v=1703689324', title:'Set of Jute Bags', desc:'Jharkhandi Jute Products are eco-friendly and sustainable alternatives to plastic products.', price:'₹15.00'},
+            {img:'https://www.aadivasi.org/storage/product/images/original/01JV47GWS83R8N9YWFMKVJ624Q.jpg', title:'Jute Multipurpose Bag Made by Tribes of Jharkhand (34x40)', desc:'Jharkhandi Jute Products are eco-friendly and sustainable alternatives to plastic products.', price:'₹15.00'},
+            {img:'https://m.media-amazon.com/images/I/61-nZbt1X4L.jpg', title:'Buy Jharcraft Jute Bag with Sohrai', desc:'Jharkhandi Jute Products are eco-friendly and sustainable alternatives to plastic products.', price:'₹15.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwt7COscRqmsXWX1uiRnuirAyrTh5jrgJ11qs8FBoxf-E2G7A0NAqHJNopEFuLLTOE9xc&usqp=CAU', title:'Colourful Jute Bag', desc:'Jharkhandi Jute Products are eco-friendly and sustainable alternatives to plastic products.', price:'₹15.00'}
+          ];
+
+          // Combine original and seller products
+          const allCards = originalCards.concat(sellerJute.map(p => ({
+            img: p.img,
+            title: p.title,
+            desc: p.desc,
+            price: p.price
+          })));
+
+          renderTemplate('Top items near you', makeCardsHtml(allCards));
+        };
+
+        window.renderMunda = function() {
+          const sellerProducts = JSON.parse(localStorage.getItem('categoryProducts') || '{}');
+          const sellerMunda = sellerProducts.munda || [];
+
+          const originalCards = [
+            {img:'https://www.shyle.in/cdn/shop/files/tattva-turquoise-jadau-tikdi-sequence-pearl-layered-necklace1.jpg?v=1737038196&width=2048', title:'Tadi (Neck Necklace)', desc:'Jharkhand Munda tribal jewelry is known for its unique designs and craftsmanship', price:'₹14.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP9Ydt8m2jaek2NSiLUg7CUn8pLEz_lpyUUg&s', title:'Hasli / Hansuli (Metal Neck Collar)', desc:'Jharkhand Munda tribal jewelry is known for its unique designs and craftsmanship', price:'₹12.00'},
+            {img:'https://img.perniaspopupshop.com/catalog/product/v/i/VINDJ0925163_1.jpg?impolicy=listingimagenew', title:'Beaded Necklaces (Ladi Style)', desc:'Jharkhand Munda tribal jewelry is known for its unique designs and craftsmanship', price:'₹20.00'},
+            {img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrQfxLQRr0s7KlOsgAoYQwf5M3sb--4xRiIw&s', title:'Tribal Bracelets & Bangles', desc:'Jharkhand Munda tribal jewelry is known for its unique designs and craftsmanship', price:'₹15.00'}
+          ];
+
+          // Combine original and seller products
+          const allCards = originalCards.concat(sellerMunda.map(p => ({
+            img: p.img,
+            title: p.title,
+            desc: p.desc,
+            price: p.price
+          })));
+
+          renderTemplate('Top items near you', makeCardsHtml(allCards));
+        };
+      }
+
+      // Load seller products on page load
+      loadSellerProducts();
+      integrateSellerProducts();
+
+      // Refresh seller products when new items are added
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'categoryProducts') {
+          loadSellerProducts();
+          // Re-integrate seller products into categories
+          integrateSellerProducts();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

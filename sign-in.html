@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In Modal</title>
+    <link rel="stylesheet" href="sign-in.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>My Website</h1>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="cart-btn" class="cart-btn">🛒 <span class="cart-count">0</span></button>
+                <button id="sign-in-btn" class="sign-in-btn">Sign In</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h2>Welcome to Our Platform</h2>
+            <p>Please sign in to continue</p>
+        </div>
+    </main>
+
+    <!-- Sign In Modal -->
+    <div id="sign-in-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+
+            <div class="form-container">
+                <!-- Login Form -->
+                <div id="login-form" class="form active">
+                    <h2>Welcome Back</h2>
+                    <p class="subtitle">Sign in to your account</p>
+
+                    <form id="login-form-element">
+                        <div class="input-group">
+                            <input type="email" id="login-email" placeholder="Email" required>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="password" id="login-password" placeholder="Password" required>
+                        </div>
+
+                        <button type="submit" class="btn primary">Login</button>
+                    </form>
+
+                    <div class="form-switch">
+                        Don't have an account? <a href="#" id="show-signup">Create Account</a>
+                    </div>
+                </div>
+
+                <!-- Sign Up Form -->
+                <div id="signup-form" class="form">
+                    <h2>Create Account</h2>
+                    <p class="subtitle">Join our platform today</p>
+
+                    <form id="signup-form-element">
+                        <div class="input-group">
+                            <input type="text" id="signup-name" placeholder="Full Name" required>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="email" id="signup-email" placeholder="Email" required>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="password" id="signup-password" placeholder="Password" required>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="password" id="signup-confirm-password" placeholder="Confirm Password" required>
+                        </div>
+
+                        <button type="submit" class="btn primary">Create Account</button>
+                    </form>
+
+                    <div class="form-switch">
+                        Already have an account? <a href="#" id="show-login">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="sign-in.js"></script>
+</body>
+</html>

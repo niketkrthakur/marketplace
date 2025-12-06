@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Jharkhand Tribal Products</title>
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+    <!-- Checkout Button (for demonstration) -->
+    <div style="padding: 20px; text-align: center;">
+        <button id="checkout-btn" class="checkout-btn-primary">Proceed to Checkout</button>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="checkout-modal" style="display: none;">
+        <div class="checkout-overlay" id="checkout-overlay"></div>
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h2>Checkout</h2>
+                <button id="checkout-close" class="checkout-close-btn">&times;</button>
+            </div>
+            
+            <div class="checkout-body">
+                <div class="checkout-main">
+                    <!-- Shipping Form -->
+                    <div class="checkout-form-section">
+                        <h3>Shipping Information</h3>
+                        <form id="shipping-form">
+                            <div class="form-group">
+                                <label for="shipping-name">Full Name *</label>
+                                <input type="text" id="shipping-name" name="name" required>
+                                <div class="error-message" id="name-error"></div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="shipping-email">Email *</label>
+                                    <input type="email" id="shipping-email" name="email" required>
+                                    <div class="error-message" id="email-error"></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="shipping-phone">Phone *</label>
+                                    <input type="tel" id="shipping-phone" name="phone" required>
+                                    <div class="error-message" id="phone-error"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="shipping-address">Address *</label>
+                                <input type="text" id="shipping-address" name="address" required>
+                                <div class="error-message" id="address-error"></div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="shipping-city">City *</label>
+                                    <input type="text" id="shipping-city" name="city" required>
+                                    <div class="error-message" id="city-error"></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="shipping-pincode">Pincode *</label>
+                                    <input type="text" id="shipping-pincode" name="pincode" required>
+                                    <div class="error-message" id="pincode-error"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="shipping-country">Country *</label>
+                                <select id="shipping-country" name="country" required>
+                                    <option value="">Select Country</option>
+                                    <option value="IN">India</option>
+                                    <option value="US">United States</option>
+                                    <option value="GB">United Kingdom</option>
+                                </select>
+                                <div class="error-message" id="country-error"></div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Payment Methods -->
+                    <div class="checkout-form-section">
+                        <h3>Payment Method</h3>
+                        <div class="payment-methods">
+                            <label class="payment-method">
+                                <input type="radio" name="payment" value="cod" checked>
+                                <span class="payment-method-label">Cash on Delivery</span>
+                            </label>
+                            
+                            <label class="payment-method">
+                                <input type="radio" name="payment" value="mock-card">
+                                <span class="payment-method-label">Credit/Debit Card (Demo)</span>
+                            </label>
+                            
+                            <label class="payment-method" id="card-method" style="display: none;">
+                                <input type="radio" name="payment" value="card">
+                                <span class="payment-method-label">Credit/Debit Card</span>
+                            </label>
+                            
+                            <label class="payment-method" id="upi-method" style="display: none;">
+                                <input type="radio" name="payment" value="upi">
+                                <span class="payment-method-label">UPI</span>
+                            </label>
+                        </div>
+                        
+                        <!-- Card Input (for demo) -->
+                        <div id="card-input" class="card-input-section" style="display: none; margin-top: 15px;">
+                            <div class="form-group">
+                                <label for="card-number">Card Number</label>
+                                <input type="text" id="card-number" placeholder="1234 1234 1234 1234" maxlength="19">
+                                <div class="error-message" id="card-number-error"></div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="card-expiry">Expiry (MM/YY)</label>
+                                    <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+                                    <div class="error-message" id="card-expiry-error"></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="card-cvv">CVV</label>
+                                    <input type="text" id="card-cvv" placeholder="123" maxlength="3">
+                                    <div class="error-message" id="card-cvv-error"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="checkout-sidebar">
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div class="order-items" id="order-items">
+                            <!-- Items will be populated dynamically -->
+                        </div>
+                        
+                        <div class="order-total">
+                            <div class="price-breakdown">
+                                <div class="price-row">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal-amount">₹0.00</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Shipping:</span>
+                                    <span id="shipping-amount">₹0.00</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Tax:</span>
+                                    <span id="tax-amount">₹0.00</span>
+                                </div>
+                                <div class="divider"></div>
+                                <div class="price-row total-row">
+                                    <span>Total:</span>
+                                    <span id="total-amount">₹0.00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="secure-line">
+                                <span class="secure-icon">🔒</span>
+                                <span>Secure payment</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checkout-footer">
+                <button id="checkout-back" class="checkout-btn-secondary">Back to Cart</button>
+                <button id="checkout-pay" class="checkout-btn-primary">Pay Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Popup -->
+    <div id="success-popup" class="popup" style="display: none;">
+        <div class="popup-overlay" id="success-popup-overlay"></div>
+        <div class="popup-content">
+            <div class="popup-header">
+                <h3>Payment Successful! ✅</h3>
+            </div>
+            <div class="popup-body">
+                <p>Your order <strong id="success-order-id">#ORDER-0000</strong> has been confirmed.</p>
+                <p>Thank you for your purchase!</p>
+            </div>
+            <div class="popup-footer">
+                <button id="view-order-btn" class="checkout-btn-secondary">View Order</button>
+                <button id="continue-shopping-btn" class="checkout-btn-primary">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Popup -->
+    <div id="error-popup" class="popup" style="display: none;">
+        <div class="popup-overlay" id="error-popup-overlay"></div>
+        <div class="popup-content">
+            <div class="popup-header">
+                <h3>Error ❌</h3>
+            </div>
+            <div class="popup-body">
+                <p id="error-message">An error occurred during payment. Please try again.</p>
+            </div>
+            <div class="popup-footer">
+                <button id="retry-payment-btn" class="checkout-btn-primary">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Processing Popup -->
+    <div id="processing-popup" class="popup" style="display: none;">
+        <div class="popup-overlay"></div>
+        <div class="popup-content">
+            <div class="popup-body">
+                <div class="spinner"></div>
+                <p>Processing payment...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="checkout.js"></script>
+    <script>
+        // Demo initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add demo cart to localStorage for testing
+            if (!localStorage.getItem('cart')) {
+                const demoCart = [
+                    { id: 1, title: 'Bamboo Handicraft', price: 299, qty: 1 },
+                    { id: 2, title: 'Tribal Painting', price: 499, qty: 1 }
+                ];
+                localStorage.setItem('cart', JSON.stringify(demoCart));
+            }
+            
+            // Initialize checkout
+            window.initCheckout({
+                containerSelector: '#checkout-btn',
+                cartGetter: () => {
+                    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                    return { items: cart, subtotal };
+                },
+                onOrderConfirmed: (order) => {
+                    console.log('Order confirmed:', order);
+                    // Update cart, show notification, etc.
+                }
+            });
+        });
+    </script>
+</body>
+</html>
